@@ -217,13 +217,14 @@
   updateCount();
 })();
 
-// StationCell — demande de rendez-vous par courriel.
-// Le site est statique : le formulaire ouvre l'application courriel du
-// client avec la demande pré-remplie, adressée à la boutique.
+// StationCell — demande de rendez-vous envoyée directement à la caisse.
+// La caisse a une route publique POST /api/book : la demande y arrive comme
+// rendez-vous (source « web ») et apparaît dans la page Rendez-vous.
 (function () {
   'use strict';
 
   var BOOKING_EMAIL = 'mehdi.guenouche90@gmail.com';
+  var BOOKING_URL = 'https://openrepairpos.stationcell.workers.dev/api/book';
 
   var form = document.getElementById('booking-form');
   if (!form) return;
@@ -279,21 +280,9 @@
     if (errorEl.scrollIntoView) errorEl.scrollIntoView({ block: 'center' });
   }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    errorEl.hidden = true;
-    sentEl.hidden = true;
-    var missing = [];
-    if (!deviceEl.value.trim()) missing.push('l’appareil');
-    if (!repairEl.value.trim()) missing.push('la réparation');
-    if (!dateEl.value) missing.push('la date');
-    if (!timeEl.value) missing.push('l’heure');
-    if (!nameEl.value.trim()) missing.push('ton nom');
-    if (!phoneEl.value.trim()) missing.push('ton téléphone');
-    if (missing.length) {
-      showError('Il manque : ' + missing.join(', ') + '.');
-      return;
-    }
+  // Le courriel de secours : même destinataire et même contenu qu'avant,
+  // si la caisse ne répond pas.
+  function buildMailto() {
     var dateText = new Date(dateEl.value + 'T12:00:00')
       .toLocaleDateString('fr-CA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
     var lines = [
@@ -309,11 +298,58 @@
     if (emailEl.value.trim()) lines.push('Courriel : ' + emailEl.value.trim());
     if (notesEl.value.trim()) lines.push('', 'Détails : ' + notesEl.value.trim());
     var subject = 'Rendez-vous StationCell — ' + deviceEl.value.trim() + ' — ' + repairEl.value.trim();
-    var mailto = 'mailto:' + BOOKING_EMAIL +
+    return 'mailto:' + BOOKING_EMAIL +
       '?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(lines.join('\n'));
+  }
+
+  function showFallback() {
+    var mailto = buildMailto();
     form.setAttribute('data-mailto', mailto);
-    window.location.href = mailto;
-    sentEl.hidden = false;
+    // Le lien est construit avec encodeURIComponent : aucun texte du client
+    // ne peut en sortir pour casser le HTML.
+    errorEl.innerHTML = 'La demande n’a pas pu être envoyée. ' +
+      '<a href="' + mailto + '">Clique ici pour l’envoyer par courriel</a>' +
+      ' ou appelle-nous au <a href="tel:+15143471878">514-347-1878</a>.';
+    errorEl.hidden = false;
+    if (errorEl.scrollIntoView) errorEl.scrollIntoView({ block: 'center' });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errorEl.hidden = true;
+    sentEl.hidden = true;
+    var missing = [];
+    if (!deviceEl.value.trim()) missing.push('l’appareil');
+    if (!repairEl.value.trim()) missing.push('la réparation');
+    if (!dateEl.value) missing.push('la date');
+    if (!timeEl.value) missing.push('l’heure');
+    if (!nameEl.value.trim()) missing.push('ton nom');
+    if (!phoneEl.value.trim()) missing.push('ton téléphone');
+    if (missing.length) {
+      showError('Il manque : ' + missing.join(', ') + '.');
+      return;
+    }
+    var notes = [];
+    if (emailEl.value.trim()) notes.push('Courriel : ' + emailEl.value.trim());
+    if (notesEl.value.trim()) notes.push(notesEl.value.trim());
+    var payload = {
+      name: nameEl.value.trim(),
+      phone: phoneEl.value.trim(),
+      starts_at: dateEl.value + 'T' + timeEl.value,
+      title: deviceEl.value.trim() + ' — ' + repairEl.value.trim(),
+      notes: notes.join('\n')
+    };
+    // Sans fetch (très vieux navigateur), on retombe sur le courriel.
+    if (typeof fetch !== 'function') { showFallback(); return; }
+    fetch(BOOKING_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('booking failed: ' + res.status);
+      form.hidden = true;
+      sentEl.hidden = false;
+    }).catch(function () { showFallback(); });
   });
 })();
