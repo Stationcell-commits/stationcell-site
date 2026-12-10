@@ -217,6 +217,423 @@
   updateCount();
 })();
 
+// StationCell — chat d'aide.
+// RÈGLE D'OR : le chat ne répond qu'à partir du catalogue PRICES et des
+// infos fixes de la boutique ci-dessous. Il n'invente JAMAIS un prix : si
+// le modèle ou la réparation n'est pas dans PRICES, il le dit et propose
+// le diagnostic gratuit ou le 514-347-1878. Aucun appel réseau, aucune
+// clé API : tout est local, comme la recherche de prix.
+(function () {
+  'use strict';
+
+  var chatEl = document.getElementById('chat');
+  if (!chatEl) return;
+  var fabEl = document.getElementById('chat-fab');
+  var panelEl = document.getElementById('chat-panel');
+  var logEl = document.getElementById('chat-log');
+  var formEl = document.getElementById('chat-form');
+  var inputEl = document.getElementById('chat-input');
+  var closeEl = document.getElementById('chat-close');
+
+  var money = new Intl.NumberFormat('fr-CA', { style: 'currency', currency: 'CAD' });
+  var TAX_RATE = 1.14975; // TPS 5 % + TVQ 9,975 % — prix affichés avant taxes.
+  var PHONE = '514-347-1878';
+  var ADDRESS = '4535 rue Wellington, Verdun, QC H4G 1W8';
+  var HOURS = 'Lundi — mercredi : 10 h – 18 h. Jeudi — vendredi : 10 h – 19 h. Samedi — dimanche : 10 h – 17 h.';
+  var MAP_URL = 'https://share.google/E9RodpcUHLJgaOcJP';
+  var REVIEW_URL = 'https://g.page/r/CduAfbGO0hauEBM/review';
+
+  function withTax(p) {
+    return Math.round(p * TAX_RATE * 100) / 100;
+  }
+
+  function escapeRegExp(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  // Normalisation du message du client : comme normStr, plus les
+  // apostrophes deviennent des espaces (« c'est où » -> « c est ou »).
+  function chatNorm(s) {
+    return normStr(s).replace(/['’]/g, ' ');
+  }
+
+  // Un mot-clé est présent quand il apparaît comme mot entier
+  // (le « s » final du pluriel est toléré : « horaires », « ouverts »).
+  function hasWord(q, word) {
+    return new RegExp('(^|[^a-z0-9])' + escapeRegExp(word) + 's?([^a-z0-9]|$)').test(q);
+  }
+
+  var MODELS = [];
+  PRICES.forEach(function (r) {
+    if (r[1] !== 'Tous modèles' && MODELS.indexOf(r[1]) === -1) MODELS.push(r[1]);
+  });
+
+  function brandOf(model) {
+    var row = PRICES.find(function (r) { return r[1] === model; });
+    return row ? row[0] : '';
+  }
+
+  function deviceLabel(m) {
+    return m.brand === 'Tous' ? m.model : m.brand + ' ' + m.model;
+  }
+
+  // Le modèle nommé dans le message (le plus long gagne : « Galaxy S23
+  // Ultra » avant « Galaxy S23 », « iPhone 13 Pro » avant « iPhone 13 »).
+  function findModel(q) {
+    var best = null;
+    MODELS.forEach(function (m) {
+      var re = new RegExp('(^|[^a-z0-9])' + escapeRegExp(normStr(m)) + '([^a-z0-9]|$)');
+      if (re.test(q) && (!best || m.length > best.model.length)) {
+        best = { brand: brandOf(m), model: m };
+      }
+    });
+    return best;
+  }
+
+  var BRAND_WORDS = [
+    { word: 'iphone', brand: 'Apple', key: 'iphone' },
+    { word: 'ipad', brand: 'Apple', key: 'ipad' },
+    { word: 'macbook', brand: 'Apple', key: 'macbook' },
+    { word: 'apple watch', brand: 'Apple', key: 'apple watch' },
+    { word: 'samsung', brand: 'Samsung', key: 'galaxy' },
+    { word: 'galaxy', brand: 'Samsung', key: 'galaxy' },
+    { word: 'pixel', brand: 'Google', key: 'pixel' },
+    { word: 'huawei', brand: 'Huawei', key: 'huawei' },
+    { word: 'honor', brand: 'Huawei', key: 'honor' },
+    { word: 'nintendo', brand: 'Nintendo', key: 'switch' },
+    { word: 'switch', brand: 'Nintendo', key: 'switch' },
+    { word: 'playstation', brand: 'Sony', key: 'ps' },
+    { word: 'ps5', brand: 'Sony', key: 'ps' },
+    { word: 'ps4', brand: 'Sony', key: 'ps' },
+    { word: 'xbox', brand: 'Microsoft', key: 'xbox' },
+    { word: 'lg', brand: 'LG', key: '' }
+  ];
+
+  function findBrand(q) {
+    for (var i = 0; i < BRAND_WORDS.length; i++) {
+      if (hasWord(q, BRAND_WORDS[i].word)) return BRAND_WORDS[i];
+    }
+    return null;
+  }
+
+  // Groupes de réparations : mots-clés du client -> réparations du catalogue.
+  // pick(repairs, q) ne choisit que parmi les réparations du modèle.
+  function containsName(name) {
+    var n = normStr(name);
+    return function (pair) { return normStr(pair[0]).indexOf(n) !== -1; };
+  }
+  var REPAIR_GROUPS = [
+    { id: 'vitre', label: 'Vitre', keys: ['vitre'], pick: function (rs) { return rs.filter(containsName('vitre')); } },
+    { id: 'ecran', label: 'Écran', keys: ['ecran', 'screen', 'craque', 'casse', 'brise', 'fissure'], pick: function (rs) { return rs.filter(containsName('ecran')); } },
+    { id: 'batterie', label: 'Batterie', keys: ['batterie', 'battery'], pick: function (rs) { return rs.filter(containsName('batterie')); } },
+    { id: 'charge', label: 'Port de charge', keys: ['charge', 'chargeur', 'recharge', 'usb'], pick: function (rs) {
+      var tiers = ['port de charge', 'connecteur de charge', 'connecteur'];
+      for (var i = 0; i < tiers.length; i++) {
+        var hit = rs.filter(containsName(tiers[i]));
+        if (hit.length) return hit;
+      }
+      return [];
+    } },
+    { id: 'camera', label: 'Caméra', keys: ['camera', 'photo', 'selfie'], pick: function (rs, q) {
+      if (hasWord(q, 'arriere') || hasWord(q, 'derriere')) return rs.filter(containsName('camera arriere'));
+      if (hasWord(q, 'avant') || hasWord(q, 'selfie')) return rs.filter(containsName('camera avant'));
+      return rs.filter(containsName('camera'));
+    } },
+    { id: 'haut-parleur', label: 'Haut-parleur', keys: ['haut-parleur', 'haut parleur', 'entend'], pick: function (rs) { return rs.filter(containsName('haut-parleur')); } },
+    { id: 'ecouteur', label: 'Écouteur interne', keys: ['ecouteur'], pick: function (rs) { return rs.filter(containsName('ecouteur interne')); } },
+    { id: 'micro', label: 'Micro', keys: ['micro'], pick: function (rs) { return rs.filter(function (p) { return normStr(p[0]) === 'micro'; }); } },
+    { id: 'bouton', label: 'Bouton', keys: ['bouton'], pick: function (rs, q) {
+      if (hasWord(q, 'volume')) return rs.filter(function (p) { return normStr(p[0]).indexOf('bouton') !== -1 && normStr(p[0]).indexOf('volume') !== -1; });
+      if (hasWord(q, 'power') || hasWord(q, 'marche')) return rs.filter(function (p) { return normStr(p[0]).indexOf('bouton') !== -1 && normStr(p[0]).indexOf('power') !== -1; });
+      if (hasWord(q, 'home')) return rs.filter(function (p) { return normStr(p[0]).indexOf('bouton') !== -1 && normStr(p[0]).indexOf('home') !== -1; });
+      return rs.filter(function (p) { return normStr(p[0]).indexOf('bouton') !== -1; });
+    } },
+    { id: 'clavier', label: 'Clavier', keys: ['clavier'], pick: function (rs) { return rs.filter(containsName('clavier')); } },
+    { id: 'hdmi', label: 'Port HDMI', keys: ['hdmi'], pick: function (rs) { return rs.filter(containsName('hdmi')); } },
+    { id: 'sauvegarde', label: 'Sauvegarde / Transfert de données', keys: ['sauvegarde', 'transfert', 'donnees'], pick: function (rs) { return rs.filter(containsName('sauvegarde')); } },
+    { id: 'ventilateur', label: 'Ventilateur', keys: ['ventilateur'], pick: function (rs) { return rs.filter(containsName('ventilateur')); } },
+    { id: 'jack', label: 'Prise Jack', keys: ['jack'], pick: function (rs) { return rs.filter(containsName('jack')); } },
+    { id: 'wifi', label: 'Wi-Fi', keys: ['wi-fi'], pick: function (rs) { return rs.filter(containsName('wi-fi')); } }
+  ];
+
+  function findRepairGroup(q) {
+    for (var i = 0; i < REPAIR_GROUPS.length; i++) {
+      var g = REPAIR_GROUPS[i];
+      for (var j = 0; j < g.keys.length; j++) {
+        if (hasWord(q, g.keys[j])) return g;
+      }
+    }
+    return null;
+  }
+
+  // Problèmes sans réparation au catalogue : diagnostic gratuit, jamais de prix.
+  function symptomKind(q) {
+    if (hasWord(q, 'eau') || hasWord(q, 'mouille') || hasWord(q, 'trempe')) return 'eau';
+    if (hasWord(q, 'allume') || hasWord(q, 'demarre')) return 'allume';
+    return null;
+  }
+
+  function p(text) { return { t: 'p', text: text }; }
+
+  function unknownModelReply() {
+    return [p('Je ne trouve pas ce modèle dans nos prix. Le diagnostic est gratuit en magasin : passe nous voir, on évalue ton appareil sans frais. Tu peux aussi nous appeler au ' + PHONE + '.')];
+  }
+
+  function quoteBlocks(model, groupLabel, picked) {
+    var blocks = [p(model.brand === 'Tous'
+      ? groupLabel + ' :'
+      : 'Pour ' + deviceLabel(model) + ' — ' + groupLabel + ' :')];
+    picked.forEach(function (pair) {
+      blocks.push({ t: 'quote', brand: model.brand, model: model.model, repair: pair[0], price: pair[1] });
+    });
+    blocks.push(p('Prix avant taxes. Durée estimée : 60 minutes. Garantie : 90 jours, pièces et main-d\u2019œuvre. Diagnostic gratuit.'));
+    return blocks;
+  }
+
+  function listBlocks(model, repairs) {
+    var blocks = [p('Réparations pour ' + deviceLabel(model) + ' — prix avant taxes :')];
+    repairs.slice(0, 12).forEach(function (pair) {
+      blocks.push({ t: 'quote', brand: model.brand, model: model.model, repair: pair[0], price: pair[1] });
+    });
+    if (repairs.length > 12) blocks.push(p('Et plus — demande-moi une réparation précise, par exemple « écran » ou « batterie ».'));
+    blocks.push(p('Durée estimée : 60 minutes. Garantie : 90 jours, pièces et main-d\u2019œuvre.'));
+    return blocks;
+  }
+
+  function modelsWithRepair(brand, word, group, q) {
+    var out = [];
+    MODELS.forEach(function (m) {
+      if (brandOf(m) !== brand) return;
+      if (word && normStr(m).indexOf(word) === -1) return;
+      if (group.pick(listRepairs(brand, m), q).length) out.push(m);
+    });
+    return out;
+  }
+
+  function modelsOfBrand(brand, word) {
+    var out = [];
+    MODELS.forEach(function (m) {
+      if (brandOf(m) !== brand) return;
+      if (word && normStr(m).indexOf(word) === -1) return;
+      out.push(m);
+    });
+    return out;
+  }
+
+  function buildReply(text) {
+    var q = chatNorm(text);
+    var model = findModel(q);
+    var group = findRepairGroup(q);
+    var brand = model ? { brand: model.brand, key: '' } : findBrand(q);
+    var hasDigit = /\d/.test(q);
+
+    // 1. Modèle + réparation : on cite le prix du catalogue, rien d'autre.
+    if (model && group) {
+      var picked = group.pick(listRepairs(model.brand, model.model), q);
+      if (picked.length) return quoteBlocks(model, group.label, picked);
+      return [p('Pour ' + deviceLabel(model) + ', on ne liste pas de réparation « ' + group.label + ' ». Le diagnostic est gratuit en magasin : passe nous voir, on évalue ton appareil sans frais. Tu peux aussi nous appeler au ' + PHONE + '.')];
+    }
+    // 1b. Sauvegarde / transfert : prix générique, valable pour tous les modèles.
+    if (!model && group && group.id === 'sauvegarde') {
+      return quoteBlocks({ brand: 'Tous', model: 'Tous modèles' }, group.label, [['Sauvegarde / Transfert de données', 49]]);
+    }
+    // 2. Problème sans réparation au catalogue : diagnostic gratuit.
+    // (Avant les listes de modèles : « mon iPhone est tombé dans l'eau »
+    // parle d'un dégât d'eau, pas d'un modèle à choisir.)
+    var symptom = symptomKind(q);
+    if (symptom === 'eau') {
+      return [p('Pour les dégâts d\u2019eau, on fait un diagnostic gratuit en magasin : apporte ton appareil rapidement, on l\u2019évalue sans frais. Appelle-nous au ' + PHONE + ' si tu veux.')];
+    }
+    if (symptom === 'allume') {
+      return [p('Pour un appareil qui ne s\u2019allume plus, on fait un diagnostic gratuit en magasin : on évalue ton appareil sans frais avant toute réparation. Tu peux aussi nous appeler au ' + PHONE + '.')];
+    }
+    // 3. Modèle seul : toute sa liste de réparations avec prix.
+    if (model) return listBlocks(model, listRepairs(model.brand, model.model));
+    // 4. Réparation + marque, sans modèle précis.
+    if (group && brand) {
+      if (hasDigit) return unknownModelReply();
+      var withRepair = modelsWithRepair(brand.brand, brand.key, group, q);
+      if (withRepair.length === 1) {
+        var one = { brand: brand.brand, model: withRepair[0] };
+        return quoteBlocks(one, group.label, group.pick(listRepairs(one.brand, one.model), q));
+      }
+      if (withRepair.length > 1) {
+        return [p('Pour quel modèle ? Voici ceux qu\u2019on a pour « ' + group.label + ' » :'),
+          { t: 'models', label: group.label, models: withRepair.slice(0, 8) },
+          p('Ton modèle n\u2019est pas dans la liste ? Tape-le directement, par exemple « ' + group.label + ' iPhone 13 ».')];
+      }
+      return unknownModelReply();
+    }
+    // 4b. Marque seule, sans chiffre : on propose ses modèles.
+    if (brand) {
+      if (hasDigit) return unknownModelReply();
+      var bm = modelsOfBrand(brand.brand, brand.key);
+      if (bm.length) {
+        return [p('Pour quel modèle ?'), { t: 'models', label: '', models: bm.slice(0, 8) },
+          p('Ton modèle n\u2019est pas dans la liste ? Tape-le directement, par exemple « iPhone 13 ».')];
+      }
+    }
+    // 5. Réparation seule : on demande l'appareil.
+    if (group) return [p('Pour quel appareil ? Par exemple : iPhone 13, Galaxy S23 Ultra, Pixel 8…')];
+    // 6. Infos boutique.
+    if (hasWord(q, 'horaire') || hasWord(q, 'ouvert') || hasWord(q, 'ferme') || hasWord(q, 'fermez') || hasWord(q, 'fermeture') || hasWord(q, 'heure')) {
+      return [p('Nos heures d\u2019ouverture : ' + HOURS)];
+    }
+    if (hasWord(q, 'adresse') || hasWord(q, 'situe') || hasWord(q, 'itineraire') || hasWord(q, 'ou etes') || hasWord(q, 'ou se trouve') || hasWord(q, 'c est ou')) {
+      return [p('On est au ' + ADDRESS + '.'), { t: 'link', label: 'Itinéraire', href: MAP_URL }];
+    }
+    if (hasWord(q, 'garantie')) {
+      return [p('Toutes nos réparations sont garanties 90 jours, pièces et main-d\u2019œuvre.')];
+    }
+    if (hasWord(q, 'diagnostic')) {
+      return [p('Le diagnostic est gratuit : on évalue ton appareil en magasin, sans frais, avant toute réparation.')];
+    }
+    if (hasWord(q, 'appeler') || hasWord(q, 'joindre') || hasWord(q, 'numero') || hasWord(q, 'contact')) {
+      return [p('Tu peux nous appeler ou nous texter au ' + PHONE + '.'), { t: 'link', label: 'Appeler', href: 'tel:+15143471878' }];
+    }
+    if (hasWord(q, 'rendez-vous') || hasWord(q, 'rendez vous') || hasWord(q, 'reserver') || hasWord(q, 'reservation') || hasWord(q, 'prendre rendez')) {
+      return [p('Tu peux prendre rendez-vous avec le formulaire plus bas sur la page, ou nous appeler au ' + PHONE + '.'), { t: 'book', label: 'Prendre rendez-vous', target: 'rendez-vous' }];
+    }
+    if (hasWord(q, 'avis')) {
+      return [p('On a 120 avis sur Google, note de 4,5 / 5.'), { t: 'link', label: 'Laisser un avis', href: REVIEW_URL }];
+    }
+    if (/^(bonjour|salut|hello|bonsoir|coucou|hey)\b/.test(q)) {
+      return [p('Bonjour ! Je peux te donner le prix d\u2019une réparation, les horaires, l\u2019adresse ou la garantie. Par exemple, demande-moi « écran iPhone 13 ».')];
+    }
+    // 7. Hors sujet : on redirige poliment, sans inventer.
+    return [p('Je peux t\u2019aider pour les prix de réparation, les horaires, l\u2019adresse, la garantie et le diagnostic gratuit. Par exemple, demande-moi « écran iPhone 13 » ou « batterie Galaxy S23 Ultra ».')];
+  }
+
+  function addUser(text) {
+    var d = document.createElement('div');
+    d.className = 'chat-msg chat-user';
+    d.textContent = text;
+    logEl.appendChild(d);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function prefillAndScroll(device, repair) {
+    if (typeof window.stationcellPrefillBooking === 'function') {
+      window.stationcellPrefillBooking(device, repair);
+    } else {
+      var d = document.getElementById('bk-device');
+      var r = document.getElementById('bk-repair');
+      if (d) d.value = device;
+      if (r) r.value = repair;
+    }
+    var sec = document.getElementById('rendez-vous');
+    if (sec && sec.scrollIntoView) sec.scrollIntoView({ block: 'start' });
+    closePanel();
+  }
+
+  function quoteNode(b) {
+    var row = document.createElement('div');
+    row.className = 'chat-quote';
+    var s = document.createElement('span');
+    var strong = document.createElement('strong');
+    strong.textContent = b.repair;
+    s.appendChild(strong);
+    s.appendChild(document.createTextNode(' — ' + money.format(b.price) + ' avant taxes (' + money.format(withTax(b.price)) + ' taxes incluses)'));
+    row.appendChild(s);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'chat-book';
+    btn.textContent = 'Réserver';
+    btn.addEventListener('click', function () { prefillAndScroll(deviceLabel(b), b.repair); });
+    row.appendChild(btn);
+    return row;
+  }
+
+  function addBot(blocks) {
+    var d = document.createElement('div');
+    d.className = 'chat-msg chat-bot';
+    blocks.forEach(function (b) {
+      if (b.t === 'p') {
+        var para = document.createElement('p');
+        para.textContent = b.text;
+        d.appendChild(para);
+      } else if (b.t === 'quote') {
+        d.appendChild(quoteNode(b));
+      } else if (b.t === 'models') {
+        var wrap = document.createElement('div');
+        wrap.className = 'chat-models';
+        b.models.forEach(function (m) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip';
+          btn.textContent = m;
+          btn.addEventListener('click', function () {
+            handleUserMessage((b.label ? b.label + ' ' : '') + m);
+          });
+          wrap.appendChild(btn);
+        });
+        d.appendChild(wrap);
+      } else if (b.t === 'link') {
+        var a = document.createElement('a');
+        a.className = 'chat-action';
+        a.href = b.href;
+        a.textContent = b.label;
+        if (b.href.indexOf('http') === 0) { a.target = '_blank'; a.rel = 'noopener'; }
+        d.appendChild(a);
+      } else if (b.t === 'book') {
+        var bb = document.createElement('button');
+        bb.type = 'button';
+        bb.className = 'chat-action';
+        bb.textContent = b.label;
+        bb.addEventListener('click', function () {
+          var sec = document.getElementById(b.target);
+          if (sec && sec.scrollIntoView) sec.scrollIntoView({ block: 'start' });
+          closePanel();
+        });
+        d.appendChild(bb);
+      }
+    });
+    logEl.appendChild(d);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function handleUserMessage(raw) {
+    var text = String(raw).trim();
+    if (!text) return;
+    addUser(text);
+    addBot(buildReply(text));
+  }
+
+  var welcomed = false;
+  function openPanel() {
+    panelEl.hidden = false;
+    fabEl.setAttribute('aria-expanded', 'true');
+    if (!welcomed) {
+      welcomed = true;
+      addBot([p('Bonjour ! Je peux te donner le prix d\u2019une réparation, les horaires, l\u2019adresse ou la garantie. Par exemple, demande-moi « écran iPhone 13 ».')]);
+    }
+    inputEl.focus();
+  }
+
+  function closePanel() {
+    panelEl.hidden = true;
+    fabEl.setAttribute('aria-expanded', 'false');
+  }
+
+  fabEl.addEventListener('click', function () {
+    if (panelEl.hidden) openPanel(); else closePanel();
+  });
+  closeEl.addEventListener('click', closePanel);
+
+  var chips = document.querySelectorAll('#chat-chips .chat-chip');
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { handleUserMessage(c.textContent); });
+  });
+
+  formEl.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = inputEl.value.trim();
+    if (!v) return;
+    inputEl.value = '';
+    handleUserMessage(v);
+  });
+})();
+
 // StationCell — demande de rendez-vous envoyée directement à la caisse.
 // La caisse a une route publique POST /api/book : la demande y arrive comme
 // rendez-vous (source « web ») et apparaît dans la page Rendez-vous.
@@ -261,6 +678,14 @@
     String(today.getMonth() + 1).padStart(2, '0') + '-' +
     String(today.getDate()).padStart(2, '0');
 
+  // Pré-remplir le formulaire de rendez-vous (utilisé par la recherche de
+  // prix et par le chat d'aide).
+  function prefillBooking(device, repair) {
+    deviceEl.value = device;
+    repairEl.value = repair;
+  }
+  window.stationcellPrefillBooking = prefillBooking;
+
   // Pré-remplir depuis la recherche de prix : « Apple iPhone 13 — Écran ».
   var bookBtn = document.getElementById('book-this');
   if (bookBtn) {
@@ -268,8 +693,7 @@
       var label = document.getElementById('price-label').textContent || '';
       var parts = label.split(' — ');
       if (parts.length >= 2) {
-        deviceEl.value = parts.slice(0, -1).join(' — ');
-        repairEl.value = parts[parts.length - 1];
+        prefillBooking(parts.slice(0, -1).join(' — '), parts[parts.length - 1]);
       }
     });
   }
