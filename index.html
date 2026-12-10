@@ -16,7 +16,7 @@
     </a>
     <nav class="header-actions" aria-label="Actions rapides">
       <a class="phone" href="tel:+15143471878">514-347-1878</a>
-      <a class="btn btn-primary" href="#contact">Prendre rendez-vous</a>
+      <a class="btn btn-primary" href="#rendez-vous">Prendre rendez-vous</a>
     </nav>
   </div>
 </header>
@@ -70,8 +70,8 @@
         </li>
         <li>
           <span class="step-num" aria-hidden="true">2</span>
-          <h3>Passe nous voir</h3>
-          <p>Sans rendez-vous, ou appelle-nous. Diagnostic gratuit : on évalue ton appareil sans frais.</p>
+          <h3>Réserve</h3>
+          <p>Prends rendez-vous en ligne, passe sans rendez-vous ou appelle-nous. Diagnostic gratuit : on évalue ton appareil sans frais.</p>
         </li>
         <li>
           <span class="step-num" aria-hidden="true">3</span>
@@ -107,14 +107,66 @@
         </div>
       </form>
 
+      <div class="repair-list" id="repair-list" hidden>
+        <h3 id="repair-list-title"></h3>
+        <ul id="repair-list-items"></ul>
+      </div>
+
       <div class="price-result" id="price-result" hidden>
         <p class="price-label" id="price-label"></p>
         <p class="price-value"><span id="price-amount"></span> <span class="price-tax">$ avant taxes</span></p>
         <p class="price-meta">Durée estimée : 60 min &nbsp;·&nbsp; Garantie 90 jours pièces et main-d'œuvre</p>
-        <p class="price-cta"><a class="btn btn-primary" href="tel:+15143471878">Appeler pour réserver</a></p>
+        <p class="price-cta"><a class="btn btn-primary" id="book-this" href="#rendez-vous">Réserver cette réparation</a> <a class="btn btn-outline" href="tel:+15143471878">Appeler pour réserver</a></p>
       </div>
 
       <p class="finder-note">Tu ne trouves pas ton appareil&nbsp;? Le diagnostic est gratuit en magasin : passe nous voir, on évalue ton appareil sans frais. <a href="tel:+15143471878">514-347-1878</a></p>
+    </div>
+  </section>
+
+  <!-- Prendre rendez-vous -->
+  <section class="booking" id="rendez-vous">
+    <div class="wrap">
+      <h2>Prendre rendez-vous</h2>
+      <p class="section-sub">Choisis ton appareil, ta réparation et ton moment : ta demande part par courriel et on te confirme le rendez-vous par téléphone ou par courriel.</p>
+
+      <form class="booking-form" id="booking-form" novalidate>
+        <div class="field">
+          <label for="bk-device">Appareil *</label>
+          <input id="bk-device" name="device" type="text" placeholder="Ex. : iPhone 13" required>
+        </div>
+        <div class="field">
+          <label for="bk-repair">Réparation *</label>
+          <input id="bk-repair" name="repair" type="text" placeholder="Ex. : Écran" required>
+        </div>
+        <div class="field">
+          <label for="bk-date">Date *</label>
+          <input id="bk-date" name="date" type="date" required>
+        </div>
+        <div class="field">
+          <label for="bk-time">Heure *</label>
+          <select id="bk-time" name="time" required></select>
+        </div>
+        <div class="field">
+          <label for="bk-name">Ton nom *</label>
+          <input id="bk-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="bk-phone">Téléphone *</label>
+          <input id="bk-phone" name="phone" type="tel" autocomplete="tel" required>
+        </div>
+        <div class="field field-wide">
+          <label for="bk-email">Courriel (optionnel)</label>
+          <input id="bk-email" name="email" type="email" autocomplete="email">
+        </div>
+        <div class="field field-wide">
+          <label for="bk-notes">Détails (optionnel)</label>
+          <textarea id="bk-notes" name="notes" rows="3" placeholder="Ex. : l'écran est craqué en bas à droite, la batterie tient moins d'une heure…"></textarea>
+        </div>
+        <p class="booking-error" id="booking-error" role="alert" hidden></p>
+        <p class="booking-submit"><button class="btn btn-primary btn-lg" type="submit">Envoyer la demande</button></p>
+        <p class="booking-note">Ta demande s'ouvre dans ton application courriel, prête à envoyer à StationCell. Tu peux aussi nous appeler au <a href="tel:+15143471878">514-347-1878</a>.</p>
+        <p class="booking-sent" id="booking-sent" hidden>Ta demande est prête dans ton courriel — vérifie et envoie-la. On te confirme le rendez-vous rapidement.</p>
+      </form>
     </div>
   </section>
 
@@ -216,7 +268,7 @@
           <tr><th scope="row">Samedi — dimanche</th><td>10 h – 17 h</td></tr>
         </table>
         <h3>Prendre rendez-vous</h3>
-        <p>Appelez-nous ou textez-nous au <a href="tel:+15143471878">514-347-1878</a>, ou passez directement en magasin — le diagnostic est gratuit.</p>
+        <p>Réserve en ligne <a href="#rendez-vous">avec le formulaire</a>, appelle-nous ou texte-nous au <a href="tel:+15143471878">514-347-1878</a>, ou passe directement en magasin — le diagnostic est gratuit.</p>
       </div>
     </div>
   </section>

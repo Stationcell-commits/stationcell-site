@@ -13,6 +13,9 @@
   var resultEl = document.getElementById('price-result');
   var priceLabelEl = document.getElementById('price-label');
   var priceAmountEl = document.getElementById('price-amount');
+  var repairListEl = document.getElementById('repair-list');
+  var repairListTitleEl = document.getElementById('repair-list-title');
+  var repairListItemsEl = document.getElementById('repair-list-items');
 
   var money = new Intl.NumberFormat('fr-CA', { style: 'currency', currency: 'CAD' });
 
@@ -32,6 +35,38 @@
     repairEl.value = '';
     repairEl.disabled = true;
     resultEl.hidden = true;
+    repairListEl.hidden = true;
+    repairListItemsEl.innerHTML = '';
+  }
+
+  // Toutes les réparations du modèle, avec leur prix — comme chez Micro-Techno :
+  // on choisit le téléphone et la liste des types de réparation s'affiche.
+  function renderRepairList() {
+    repairListItemsEl.innerHTML = '';
+    if (!currentModel) { repairListEl.hidden = true; return; }
+    var brand = currentBrand;
+    if (!brand) {
+      var row = PRICES.find(function (r) { return normStr(r[1]) === normStr(currentModel); });
+      brand = row ? row[0] : '';
+    }
+    var repairs = listRepairs(brand, currentModel);
+    if (!repairs.length) { repairListEl.hidden = true; return; }
+    repairListTitleEl.textContent = 'Réparations pour ' + currentModel + ' (' + repairs.length + ')';
+    repairs.forEach(function (pair) {
+      var li = document.createElement('li');
+      var b = el('button', null, 'repair-row');
+      b.type = 'button';
+      b.appendChild(el('span', pair[0], 'repair-name'));
+      b.appendChild(el('span', money.format(pair[1]), 'repair-price'));
+      b.addEventListener('click', function () {
+        repairEl.value = pair[0];
+        onRepairChange();
+        if (resultEl.scrollIntoView) resultEl.scrollIntoView({ block: 'nearest' });
+      });
+      li.appendChild(b);
+      repairListItemsEl.appendChild(li);
+    });
+    repairListEl.hidden = false;
   }
 
   function fillBrands() {
@@ -88,6 +123,7 @@
       repairEl.appendChild(o);
     });
     repairEl.disabled = false;
+    renderRepairList();
   }
 
   function updateCount() {
@@ -179,4 +215,105 @@
   modelEl.disabled = false;
   resetRepair();
   updateCount();
+})();
+
+// StationCell — demande de rendez-vous par courriel.
+// Le site est statique : le formulaire ouvre l'application courriel du
+// client avec la demande pré-remplie, adressée à la boutique.
+(function () {
+  'use strict';
+
+  var BOOKING_EMAIL = 'mehdi.guenouche90@gmail.com';
+
+  var form = document.getElementById('booking-form');
+  if (!form) return;
+
+  var deviceEl = document.getElementById('bk-device');
+  var repairEl = document.getElementById('bk-repair');
+  var dateEl = document.getElementById('bk-date');
+  var timeEl = document.getElementById('bk-time');
+  var nameEl = document.getElementById('bk-name');
+  var phoneEl = document.getElementById('bk-phone');
+  var emailEl = document.getElementById('bk-email');
+  var notesEl = document.getElementById('bk-notes');
+  var errorEl = document.getElementById('booking-error');
+  var sentEl = document.getElementById('booking-sent');
+
+  // Créneaux de 30 minutes, 10 h 00 à 18 h 30.
+  var placeholder = document.createElement('option');
+  placeholder.textContent = 'Choisir une heure';
+  placeholder.value = '';
+  timeEl.appendChild(placeholder);
+  for (var h = 10; h <= 18; h++) {
+    ['00', '30'].forEach(function (m) {
+      var t = (h < 10 ? '0' : '') + h + ':' + m;
+      var o = document.createElement('option');
+      o.value = t;
+      o.textContent = t;
+      timeEl.appendChild(o);
+    });
+  }
+
+  // Pas de date dans le passé.
+  var today = new Date();
+  dateEl.min = today.getFullYear() + '-' +
+    String(today.getMonth() + 1).padStart(2, '0') + '-' +
+    String(today.getDate()).padStart(2, '0');
+
+  // Pré-remplir depuis la recherche de prix : « Apple iPhone 13 — Écran ».
+  var bookBtn = document.getElementById('book-this');
+  if (bookBtn) {
+    bookBtn.addEventListener('click', function () {
+      var label = document.getElementById('price-label').textContent || '';
+      var parts = label.split(' — ');
+      if (parts.length >= 2) {
+        deviceEl.value = parts.slice(0, -1).join(' — ');
+        repairEl.value = parts[parts.length - 1];
+      }
+    });
+  }
+
+  function showError(msg) {
+    errorEl.textContent = msg;
+    errorEl.hidden = false;
+    if (errorEl.scrollIntoView) errorEl.scrollIntoView({ block: 'center' });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errorEl.hidden = true;
+    sentEl.hidden = true;
+    var missing = [];
+    if (!deviceEl.value.trim()) missing.push('l’appareil');
+    if (!repairEl.value.trim()) missing.push('la réparation');
+    if (!dateEl.value) missing.push('la date');
+    if (!timeEl.value) missing.push('l’heure');
+    if (!nameEl.value.trim()) missing.push('ton nom');
+    if (!phoneEl.value.trim()) missing.push('ton téléphone');
+    if (missing.length) {
+      showError('Il manque : ' + missing.join(', ') + '.');
+      return;
+    }
+    var dateText = new Date(dateEl.value + 'T12:00:00')
+      .toLocaleDateString('fr-CA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    var lines = [
+      'Demande de rendez-vous — StationCell',
+      '',
+      'Appareil : ' + deviceEl.value.trim(),
+      'Réparation : ' + repairEl.value.trim(),
+      'Date souhaitée : ' + dateText,
+      'Heure souhaitée : ' + timeEl.value,
+      'Nom : ' + nameEl.value.trim(),
+      'Téléphone : ' + phoneEl.value.trim()
+    ];
+    if (emailEl.value.trim()) lines.push('Courriel : ' + emailEl.value.trim());
+    if (notesEl.value.trim()) lines.push('', 'Détails : ' + notesEl.value.trim());
+    var subject = 'Rendez-vous StationCell — ' + deviceEl.value.trim() + ' — ' + repairEl.value.trim();
+    var mailto = 'mailto:' + BOOKING_EMAIL +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(lines.join('\n'));
+    form.setAttribute('data-mailto', mailto);
+    window.location.href = mailto;
+    sentEl.hidden = false;
+  });
 })();
