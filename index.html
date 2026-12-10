@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StationCell | Vente et réparation de cellulaires à Verdun</title>
+<meta name="description" content="StationCell — vente et réparation de cellulaires, tablettes, ordinateurs et consoles de jeux au 4535 rue Wellington, Verdun. Diagnostic gratuit, réparation sur place, garantie 90 jours. 120 avis Google, note 4,5/5.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="StationCell — accueil">
+      <img src="logo.jpg" alt="StationCell" class="logo">
+    </a>
+    <nav class="header-actions" aria-label="Actions rapides">
+      <a class="phone" href="tel:+15143471878">514-347-1878</a>
+      <a class="btn btn-primary" href="#contact">Prendre rendez-vous</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Sur la rue Wellington, à Verdun</p>
+      <h1>Ton cell brisé&nbsp;? On le répare.</h1>
+      <p class="lede">Vente et réparation de cellulaires, tablettes, ordinateurs et consoles de jeux. Passe-nous voir ou donne-nous un coup de fil.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="tel:+15143471878">Appeler</a>
+        <a class="btn btn-outline btn-lg" href="#prix">Voir les prix</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preuves de confiance -->
+  <section class="trust" aria-label="Nos garanties">
+    <div class="wrap trust-grid">
+      <div class="trust-item">
+        <strong>4,5 / 5</strong>
+        <span>120 avis sur Google</span>
+      </div>
+      <div class="trust-item">
+        <strong>Diagnostic gratuit</strong>
+        <span>Évaluation sans frais</span>
+      </div>
+      <div class="trust-item">
+        <strong>90 jours</strong>
+        <span>Garantie pièces et main-d'œuvre</span>
+      </div>
+      <div class="trust-item">
+        <strong>Sur place</strong>
+        <span>Réparation en magasin</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comment ça marche -->
+  <section class="how" id="comment-ca-marche">
+    <div class="wrap">
+      <h2>Votre appareil réparé en 3 étapes</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Choisis</h3>
+          <p>Sélectionne ton appareil et ta réparation. Le prix s'affiche d'avance, avant taxes.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Passe nous voir</h3>
+          <p>Sans rendez-vous, ou appelle-nous. Diagnostic gratuit : on évalue ton appareil sans frais.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>C'est réparé</h3>
+          <p>Réparation sur place par nos techniciens, garantie 90 jours pièces et main-d'œuvre.</p>
+        </li>
+      </ol>
+      <p class="how-cta"><a class="btn btn-primary" href="#prix">Trouver le prix de ma réparation</a></p>
+    </div>
+  </section>
+
+  <!-- Recherche de prix -->
+  <section class="prices" id="prix">
+    <div class="wrap">
+      <h2>Combien coûte ma réparation&nbsp;?</h2>
+      <p class="section-sub">Choisis ton appareil : le prix s'affiche d'avance. Prix en dollars canadiens, <strong>avant taxes</strong>. Durée estimée : 60 minutes. Garantie : 90 jours.</p>
+
+      <form class="finder" id="finder" onsubmit="return false">
+        <div class="field">
+          <label for="brand">1. Marque</label>
+          <select id="brand" name="brand"></select>
+        </div>
+        <div class="field">
+          <label for="model">2. Modèle</label>
+          <input id="model" name="model" type="text" list="model-list" placeholder="Ex. : iPhone 13" autocomplete="off" disabled>
+          <datalist id="model-list"></datalist>
+          <p class="hint" id="model-count" aria-live="polite"></p>
+          <div class="chips" id="model-chips" hidden></div>
+        </div>
+        <div class="field">
+          <label for="repair">3. Réparation</label>
+          <select id="repair" name="repair" disabled></select>
+        </div>
+      </form>
+
+      <div class="price-result" id="price-result" hidden>
+        <p class="price-label" id="price-label"></p>
+        <p class="price-value"><span id="price-amount"></span> <span class="price-tax">$ avant taxes</span></p>
+        <p class="price-meta">Durée estimée : 60 min &nbsp;·&nbsp; Garantie 90 jours pièces et main-d'œuvre</p>
+        <p class="price-cta"><a class="btn btn-primary" href="tel:+15143471878">Appeler pour réserver</a></p>
+      </div>
+
+      <p class="finder-note">Tu ne trouves pas ton appareil&nbsp;? Le diagnostic est gratuit en magasin : passe nous voir, on évalue ton appareil sans frais. <a href="tel:+15143471878">514-347-1878</a></p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <h2>Nos services</h2>
+      <p class="section-sub">Tout pour tes appareils, à la même place. Diagnostic gratuit pour tous les appareils : on évalue le tien sans frais avant toute réparation.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Cellulaires</h3>
+          <p>Vente et réparation : écran craqué, batterie, port de recharge, caméra et plus.</p>
+        </article>
+        <article class="card">
+          <h3>Tablettes</h3>
+          <p>Vente et réparation de tablettes de toutes les grandes marques.</p>
+        </article>
+        <article class="card">
+          <h3>Ordinateurs</h3>
+          <p>Vente et réparation de portables et d'ordinateurs de bureau.</p>
+        </article>
+        <article class="card">
+          <h3>Consoles de jeux</h3>
+          <p>Vente et réparation de consoles pour que tu retournes jouer au plus vite.</p>
+        </article>
+        <article class="card">
+          <h3>Dégâts d'eau</h3>
+          <p>Ton appareil est tombé à l'eau&nbsp;? Apporte-le-nous rapidement, on s'en occupe.</p>
+        </article>
+        <article class="card">
+          <h3>Transfert de données</h3>
+          <p>Photos, contacts, messages : on transfère tout vers ton nouvel appareil.</p>
+        </article>
+        <article class="card">
+          <h3>Accessoires</h3>
+          <p>Étuis, protecteurs d'écran, chargeurs, câbles, écouteurs et plus encore.</p>
+        </article>
+        <article class="card">
+          <h3>Activation de lignes</h3>
+          <p>Activation de lignes cellulaires directement en magasin.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Avis clients -->
+  <section class="reviews" id="avis">
+    <div class="wrap">
+      <h2>Ce que nos clients disent</h2>
+      <p class="rating">
+        <span class="stars stars-45" role="img" aria-label="Note de 4,5 sur 5">★★★★★</span>
+        <strong>4,5 / 5</strong> — 120 avis sur Google
+      </p>
+      <div class="cards review-cards">
+        <figure class="card review">
+          <span class="stars" role="img" aria-label="5 étoiles sur 5">★★★★★</span>
+          <blockquote>«&nbsp;Service de réparation impeccable&nbsp;»</blockquote>
+          <figcaption>— Mohamed mehdi Guennouch</figcaption>
+        </figure>
+        <figure class="card review">
+          <span class="stars" role="img" aria-label="5 étoiles sur 5">★★★★★</span>
+          <blockquote>«&nbsp;The best guy in the world fix my 2 month phone problem in 15 min&nbsp;»</blockquote>
+          <figcaption>— DAHMANI ADAM</figcaption>
+        </figure>
+        <figure class="card review">
+          <span class="stars" role="img" aria-label="5 étoiles sur 5">★★★★★</span>
+          <blockquote>«&nbsp;Rapide, efficace et abordable&nbsp;!&nbsp;»</blockquote>
+          <figcaption>— Maltéhops</figcaption>
+        </figure>
+      </div>
+      <p class="reviews-cta">
+        <a class="btn btn-outline" href="https://search.google.com/local/writereview?placeid=1475709523202029" target="_blank" rel="noopener">Laisser un avis</a>
+        <a class="link" href="https://share.google/E9RodpcUHLJgaOcJP" target="_blank" rel="noopener">Voir la fiche Google de StationCell</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Nous trouver</h2>
+        <address>
+          4535 rue Wellington<br>
+          Verdun, QC H4G 1W8
+        </address>
+        <p class="contact-phone"><a href="tel:+15143471878">514-347-1878</a></p>
+        <p class="contact-actions">
+          <a class="btn btn-primary" href="tel:+15143471878">Appeler</a>
+          <a class="btn btn-outline" href="sms:+15143471878">Texter</a>
+          <a class="btn btn-outline" href="https://share.google/E9RodpcUHLJgaOcJP" target="_blank" rel="noopener">Itinéraire</a>
+        </p>
+      </div>
+      <div>
+        <h3>Heures d'ouverture</h3>
+        <table class="hours">
+          <tr><th scope="row">Lundi — mercredi</th><td>10 h – 18 h</td></tr>
+          <tr><th scope="row">Jeudi — vendredi</th><td>10 h – 19 h</td></tr>
+          <tr><th scope="row">Samedi — dimanche</th><td>10 h – 17 h</td></tr>
+        </table>
+        <h3>Prendre rendez-vous</h3>
+        <p>Appelez-nous ou textez-nous au <a href="tel:+15143471878">514-347-1878</a>, ou passez directement en magasin — le diagnostic est gratuit.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">StationCell</p>
+      <p class="footer-slogan">VENTE • RÉPARATION • ÉCHANGE • ACCESSOIRES</p>
+    </div>
+    <div>
+      <p>4535 rue Wellington, Verdun, QC H4G 1W8<br>
+      <a href="tel:+15143471878">514-347-1878</a></p>
+    </div>
+    <div>
+      <p>Lun. – mer. : 10 h – 18 h<br>
+      Jeu. – ven. : 10 h – 19 h<br>
+      Sam. – dim. : 10 h – 17 h</p>
+    </div>
+    <div>
+      <p><a href="https://share.google/E9RodpcUHLJgaOcJP" target="_blank" rel="noopener">Voir StationCell sur Google</a><br>
+      <a href="https://search.google.com/local/writereview?placeid=1475709523202029" target="_blank" rel="noopener">Laisser un avis</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="prices.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
