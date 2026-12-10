@@ -251,7 +251,7 @@ section { padding: 48px 0; }
 .repair-price { font-weight: 800; white-space: nowrap; }
 
 /* Prendre rendez-vous */
-.booking { background: #fff; }
+.booking { background: #fff; scroll-margin-top: 88px; }
 .booking-form {
   display: grid;
   gap: 16px;
