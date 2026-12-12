@@ -403,6 +403,7 @@ section { padding: 48px 0; }
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
 }
 .chat-fab-icon { color: var(--lime); flex-shrink: 0; }
+.chat-panel[hidden] { display: none; }
 .chat-panel {
   position: fixed;
   right: 16px;
