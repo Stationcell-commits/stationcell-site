@@ -602,6 +602,7 @@
   var welcomed = false;
   function openPanel() {
     panelEl.hidden = false;
+    panelEl.style.display = '';
     fabEl.setAttribute('aria-expanded', 'true');
     if (!welcomed) {
       welcomed = true;
@@ -612,6 +613,7 @@
 
   function closePanel() {
     panelEl.hidden = true;
+    panelEl.style.display = 'none';
     fabEl.setAttribute('aria-expanded', 'false');
   }
 
