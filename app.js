@@ -2,10 +2,10 @@
 // Données : prices.js (PRICES, searchPrices, findPrice, listBrands, listModels, listRepairs).
 // Aucun appel réseau : tout est local.
 
-// Prix de réparation masqués temporairement (13 déc. 2026 : correction des prix en cours).
-// Remettre à true pour réafficher la section prix, les boutons « Voir les prix »
-// et les prix dans le chat d'aide.
-var PRICES_VISIBLE = false;
+// Prix de réparation : visibles sur le site (section prix, boutons « Voir les prix »
+// et prix dans le chat d'aide). Mettre à false pour les masquer temporairement,
+// comme le 13 déc. 2026 pendant une correction de prix.
+var PRICES_VISIBLE = true;
 
 (function () {
   'use strict';
