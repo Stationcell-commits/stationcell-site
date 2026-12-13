@@ -1,8 +1,21 @@
 // StationCell — recherche de prix par appareil.
 // Données : prices.js (PRICES, searchPrices, findPrice, listBrands, listModels, listRepairs).
 // Aucun appel réseau : tout est local.
+
+// Prix de réparation masqués temporairement (13 déc. 2026 : correction des prix en cours).
+// Remettre à true pour réafficher la section prix, les boutons « Voir les prix »
+// et les prix dans le chat d'aide.
+var PRICES_VISIBLE = false;
+
 (function () {
   'use strict';
+
+  if (!PRICES_VISIBLE) {
+    var sec = document.getElementById('prix');
+    if (sec) sec.style.display = 'none';
+    document.querySelectorAll('a[href="#prix"]').forEach(function (a) { a.style.display = 'none'; });
+    return;
+  }
 
   var brandEl = document.getElementById('brand');
   var modelEl = document.getElementById('model');
@@ -427,6 +440,15 @@
     var brand = model ? { brand: model.brand, key: '' } : findBrand(q);
     var hasDigit = /\d/.test(q);
 
+    // Prix masqués temporairement : aucune citation de prix, on redirige
+    // vers l'appel ou le magasin (diagnostic gratuit).
+    if (!PRICES_VISIBLE && (model || group)) {
+      var what = model && group ? ' pour « ' + group.label + ' » (' + deviceLabel(model) + ')' : '';
+      var blocks = [p('Pour le prix' + what + ', appelle-nous au ' + PHONE + ' ou passe en magasin : le diagnostic est gratuit et on te donne le prix exact sur place.')];
+      if (model && group) blocks.push({ t: 'book', label: 'Prendre rendez-vous', target: 'rendez-vous' });
+      return blocks;
+    }
+
     // 1. Modèle + réparation : on cite le prix du catalogue, rien d'autre.
     if (model && group) {
       var picked = group.pick(listRepairs(model.brand, model.model), q);
@@ -498,10 +520,14 @@
       return [p('On a 120 avis sur Google, note de 4,5 / 5.'), { t: 'link', label: 'Laisser un avis', href: REVIEW_URL }];
     }
     if (/^(bonjour|salut|hello|bonsoir|coucou|hey)\b/.test(q)) {
-      return [p('Bonjour ! Je peux te donner le prix d\u2019une réparation, les horaires, l\u2019adresse ou la garantie. Par exemple, demande-moi « écran iPhone 13 ».')];
+      return [p(PRICES_VISIBLE
+        ? 'Bonjour ! Je peux te donner le prix d’une réparation, les horaires, l’adresse ou la garantie. Par exemple, demande-moi « écran iPhone 13 ».'
+        : 'Bonjour ! Je peux t’aider pour les horaires, l’adresse, la garantie ou un rendez-vous. Pour un prix, appelle-nous au ' + PHONE + ' : le diagnostic est gratuit.')];
     }
     // 7. Hors sujet : on redirige poliment, sans inventer.
-    return [p('Je peux t\u2019aider pour les prix de réparation, les horaires, l\u2019adresse, la garantie et le diagnostic gratuit. Par exemple, demande-moi « écran iPhone 13 » ou « batterie Galaxy S23 Ultra ».')];
+    return [p(PRICES_VISIBLE
+      ? 'Je peux t’aider pour les prix de réparation, les horaires, l’adresse, la garantie et le diagnostic gratuit. Par exemple, demande-moi « écran iPhone 13 » ou « batterie Galaxy S23 Ultra ».'
+      : 'Je peux t’aider pour les horaires, l’adresse, la garantie, le diagnostic gratuit et les rendez-vous. Pour un prix, appelle-nous au ' + PHONE + '.')];
   }
 
   function addUser(text) {
@@ -606,7 +632,9 @@
     fabEl.setAttribute('aria-expanded', 'true');
     if (!welcomed) {
       welcomed = true;
-      addBot([p('Bonjour ! Je peux te donner le prix d\u2019une réparation, les horaires, l\u2019adresse ou la garantie. Par exemple, demande-moi « écran iPhone 13 ».')]);
+      addBot([p(PRICES_VISIBLE
+        ? 'Bonjour ! Je peux te donner le prix d’une réparation, les horaires, l’adresse ou la garantie. Par exemple, demande-moi « écran iPhone 13 ».'
+        : 'Bonjour ! Je peux t’aider pour les horaires, l’adresse, la garantie ou un rendez-vous. Pour un prix, appelle-nous au ' + PHONE + ' : le diagnostic est gratuit.')]);
     }
     inputEl.focus();
   }
@@ -623,6 +651,8 @@
   closeEl.addEventListener('click', closePanel);
 
   var chips = document.querySelectorAll('#chat-chips .chat-chip');
+  // Prix masqués : le raccourci prix devient un raccourci rendez-vous.
+  if (!PRICES_VISIBLE && chips.length) chips[0].textContent = 'Prendre rendez-vous';
   chips.forEach(function (c) {
     c.addEventListener('click', function () { handleUserMessage(c.textContent); });
   });
