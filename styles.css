@@ -537,3 +537,60 @@ section { padding: 48px 0; }
   .chat-panel { right: 12px; bottom: 76px; width: calc(100vw - 24px); }
 }
 
+
+/* Navigation principale (site plusieurs pages) */
+.main-nav { display: flex; align-items: center; gap: 18px; }
+.main-nav > a { color: #fff; text-decoration: none; font-weight: 700; white-space: nowrap; }
+.main-nav > a:hover, .main-nav > a[aria-current="page"] { color: var(--lime); }
+.services-menu { position: relative; color: #fff; font-weight: 700; }
+.services-menu summary { cursor: pointer; list-style: none; white-space: nowrap; }
+.services-menu summary::-webkit-details-marker { display: none; }
+.services-menu summary::after { content: " ▾"; color: var(--lime); }
+.services-links {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 20;
+  display: grid; min-width: 240px; padding: 8px;
+  background: #111; border: 1px solid #333; border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(0,0,0,.35);
+}
+.services-links a { color: #fff; text-decoration: none; padding: 9px 10px; border-radius: 8px; }
+.services-links a:hover { background: rgba(176,240,0,.14); color: var(--lime); }
+.menu-toggle {
+  display: none; padding: 9px 14px; border: 2px solid var(--lime); border-radius: 999px;
+  background: transparent; color: #fff; font: inherit; font-weight: 800; cursor: pointer;
+}
+@media (max-width: 900px) {
+  .header-in { flex-wrap: wrap; }
+  .menu-toggle { display: block; margin-left: auto; }
+  .header-actions .btn { display: none; }
+  .main-nav { display: none; order: 3; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 4px; padding: 10px 0 14px; }
+  .main-nav.open { display: flex; }
+  .main-nav > a, .services-menu summary { padding: 10px 4px; }
+  .services-links { position: static; box-shadow: none; border: none; background: transparent; padding: 0 0 0 14px; }
+}
+
+/* Pages intérieures et services */
+.page-hero { background: #000; color: #fff; padding: 48px 0 40px; }
+.page-hero .btn-outline { border-color: #fff; color: #fff; background: transparent; }
+.page-hero .btn-outline:hover { background: rgba(255,255,255,.12); }
+.featured, .service-info, .practical, .accessories { background: #fff; }
+.service-prices, .faq { background: var(--bg-soft); }
+.service-card { display: flex; flex-direction: column; gap: 6px; }
+.service-card .link { margin-top: auto; }
+.starting-price { font-size: 1.25rem; font-weight: 800; color: var(--ink) !important; }
+.table-wrap { overflow-x: auto; margin-top: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.price-table { width: 100%; border-collapse: collapse; min-width: 520px; }
+.price-table th, .price-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+.price-table thead th { background: #000; color: #fff; }
+.price-table tbody th { font-weight: 700; }
+.price-table tbody tr:last-child th, .price-table tbody tr:last-child td { border-bottom: none; }
+.price-table tbody tr:hover { background: #f7fee7; }
+.table-price { font-weight: 800; color: var(--accent-dark); text-decoration: none; white-space: nowrap; }
+.table-price:hover { text-decoration: underline; }
+.table-na { color: var(--muted); }
+.faq-item { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; margin-top: 12px; }
+.faq-item summary { font-weight: 800; cursor: pointer; }
+.faq-item p { color: var(--muted); margin: 10px 0 0; }
+@media (max-width: 1100px) and (min-width: 901px) {
+  .header-actions .phone { display: none; }
+  .main-nav { gap: 12px; }
+}

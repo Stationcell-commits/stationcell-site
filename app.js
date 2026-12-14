@@ -7,15 +7,42 @@
 // comme le 13 déc. 2026 pendant une correction de prix.
 var PRICES_VISIBLE = true;
 
+// Anciens liens de la page unique : #prix, #rendez-vous et #contact
+// vivent maintenant sur leurs propres pages.
+(function () {
+  'use strict';
+  var path = window.location.pathname;
+  if (path !== '/' && path !== '/index.html') return;
+  var targets = { '#prix': '/prix', '#rendez-vous': '/rendez-vous', '#contact': '/contact' };
+  if (targets[window.location.hash]) window.location.replace(targets[window.location.hash]);
+})();
+
+// Menu mobile : le bouton Menu ouvre/ferme la navigation principale.
+(function () {
+  'use strict';
+  var toggle = document.getElementById('menu-toggle');
+  var nav = document.getElementById('main-nav');
+  if (!toggle || !nav) return;
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+
 (function () {
   'use strict';
 
   if (!PRICES_VISIBLE) {
     var sec = document.getElementById('prix');
     if (sec) sec.style.display = 'none';
-    document.querySelectorAll('a[href="#prix"]').forEach(function (a) { a.style.display = 'none'; });
+    document.querySelectorAll('[data-prices]').forEach(function (n) { n.style.display = 'none'; });
+    document.querySelectorAll('a[href="#prix"], a[href="/prix"]').forEach(function (a) { a.style.display = 'none'; });
     return;
   }
+
+  // La recherche de prix ne vit que sur /prix : sur les autres pages,
+  // cet IIFE ne fait rien (le chat, lui, est partout).
+  if (!document.getElementById('brand')) return;
 
   var brandEl = document.getElementById('brand');
   var modelEl = document.getElementById('model');
@@ -210,6 +237,11 @@ var PRICES_VISIBLE = true;
       metaEl.textContent = /premium|genuine/i.test(repair)
         ? 'Durée estimée : 60 min · Garantie à vie (défauts pièce et main-d’œuvre, avec facture ; exclut casse et liquide)'
         : 'Durée estimée : 60 min · Garantie 90 jours pièces et main-d’œuvre';
+    }
+    var bookBtn = document.getElementById('book-this');
+    if (bookBtn) {
+      bookBtn.href = '/rendez-vous?appareil=' + encodeURIComponent(brand + ' ' + currentModel) +
+        '&reparation=' + encodeURIComponent(repair);
     }
     resultEl.hidden = false;
   }
@@ -523,10 +555,10 @@ var PRICES_VISIBLE = true;
       return [p('Tu peux nous appeler ou nous texter au ' + PHONE + '.'), { t: 'link', label: 'Appeler', href: 'tel:+15143471878' }];
     }
     if (hasWord(q, 'rendez-vous') || hasWord(q, 'rendez vous') || hasWord(q, 'reserver') || hasWord(q, 'reservation') || hasWord(q, 'prendre rendez')) {
-      return [p('Tu peux prendre rendez-vous avec le formulaire plus bas sur la page, ou nous appeler au ' + PHONE + '.'), { t: 'book', label: 'Prendre rendez-vous', target: 'rendez-vous' }];
+      return [p('Tu peux prendre rendez-vous avec le formulaire en ligne, ou nous appeler au ' + PHONE + '.'), { t: 'book', label: 'Prendre rendez-vous', target: 'rendez-vous' }];
     }
     if (hasWord(q, 'avis')) {
-      return [p('On a 120 avis sur Google, note de 4,5 / 5.'), { t: 'link', label: 'Laisser un avis', href: REVIEW_URL }];
+      return [p('On a 124 avis sur Google, note de 4,5 / 5.'), { t: 'link', label: 'Laisser un avis', href: REVIEW_URL }];
     }
     if (/^(bonjour|salut|hello|bonsoir|coucou|hey)\b/.test(q)) {
       return [p(PRICES_VISIBLE
@@ -548,6 +580,12 @@ var PRICES_VISIBLE = true;
   }
 
   function prefillAndScroll(device, repair) {
+    // Pas de formulaire sur cette page : on va à /rendez-vous pré-rempli.
+    if (!document.getElementById('booking-form')) {
+      window.location.href = '/rendez-vous?appareil=' + encodeURIComponent(device) +
+        '&reparation=' + encodeURIComponent(repair);
+      return;
+    }
     if (typeof window.stationcellPrefillBooking === 'function') {
       window.stationcellPrefillBooking(device, repair);
     } else {
@@ -617,8 +655,12 @@ var PRICES_VISIBLE = true;
         bb.textContent = b.label;
         bb.addEventListener('click', function () {
           var sec = document.getElementById(b.target);
-          if (sec && sec.scrollIntoView) sec.scrollIntoView({ block: 'start' });
-          closePanel();
+          if (sec && sec.scrollIntoView) {
+            sec.scrollIntoView({ block: 'start' });
+            closePanel();
+          } else {
+            window.location.href = '/' + b.target;
+          }
         });
         d.appendChild(bb);
       }
@@ -726,6 +768,14 @@ var PRICES_VISIBLE = true;
     repairEl.value = repair;
   }
   window.stationcellPrefillBooking = prefillBooking;
+
+  // Pré-remplissage depuis l'URL : /rendez-vous?appareil=...&reparation=...
+  // (boutons Réserver du chat, de la page prix et des pages services).
+  try {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('appareil')) deviceEl.value = params.get('appareil');
+    if (params.get('reparation')) repairEl.value = params.get('reparation');
+  } catch (e) { /* URL sans paramètres : rien à pré-remplir. */ }
 
   // Pré-remplir depuis la recherche de prix : « Apple iPhone 13 — Écran ».
   var bookBtn = document.getElementById('book-this');
