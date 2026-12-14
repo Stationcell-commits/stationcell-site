@@ -205,6 +205,12 @@ var PRICES_VISIBLE = true;
     if (price == null) { resultEl.hidden = true; return; }
     priceLabelEl.textContent = brand + ' ' + currentModel + ' — ' + repair;
     priceAmountEl.textContent = money.format(price);
+    var metaEl = document.getElementById('price-meta');
+    if (metaEl) {
+      metaEl.textContent = /premium|genuine/i.test(repair)
+        ? 'Durée estimée : 60 min · Garantie à vie (défauts pièce et main-d’œuvre, avec facture ; exclut casse et liquide)'
+        : 'Durée estimée : 60 min · Garantie 90 jours pièces et main-d’œuvre';
+    }
     resultEl.hidden = false;
   }
 
@@ -399,7 +405,10 @@ var PRICES_VISIBLE = true;
     picked.forEach(function (pair) {
       blocks.push({ t: 'quote', brand: model.brand, model: model.model, repair: pair[0], price: pair[1] });
     });
-    blocks.push(p('Prix avant taxes. Durée estimée : 60 minutes. Garantie : 90 jours, pièces et main-d\u2019œuvre. Diagnostic gratuit.'));
+    var hasPremium = picked.some(function (pair) { return /premium|genuine/i.test(pair[0]); });
+    blocks.push(p(hasPremium
+      ? 'Prix avant taxes. Durée estimée : 60 minutes. Écran premium : garantie à vie (défauts pièce et main-d’œuvre, avec facture ; exclut casse et liquide). Diagnostic gratuit.'
+      : 'Prix avant taxes. Durée estimée : 60 minutes. Garantie : 90 jours, pièces et main-d’œuvre. Diagnostic gratuit.'));
     return blocks;
   }
 
@@ -409,7 +418,7 @@ var PRICES_VISIBLE = true;
       blocks.push({ t: 'quote', brand: model.brand, model: model.model, repair: pair[0], price: pair[1] });
     });
     if (repairs.length > 12) blocks.push(p('Et plus — demande-moi une réparation précise, par exemple « écran » ou « batterie ».'));
-    blocks.push(p('Durée estimée : 60 minutes. Garantie : 90 jours, pièces et main-d\u2019œuvre.'));
+    blocks.push(p('Durée estimée : 60 minutes. Garantie à vie sur les écrans premium, 90 jours sur les autres réparations.'));
     return blocks;
   }
 
@@ -505,7 +514,7 @@ var PRICES_VISIBLE = true;
       return [p('On est au ' + ADDRESS + '.'), { t: 'link', label: 'Itinéraire', href: MAP_URL }];
     }
     if (hasWord(q, 'garantie')) {
-      return [p('Toutes nos réparations sont garanties 90 jours, pièces et main-d\u2019œuvre.')];
+      return [p('Garantie à vie sur les écrans premium : défauts de la pièce et de la main-d’œuvre, pour le propriétaire d’origine, avec la facture. Exclut la casse, les fissures, les dégâts de liquide, la mauvaise utilisation et toute réparation faite par un tiers. Les autres réparations : garantie 90 jours, pièces et main-d’œuvre.')];
     }
     if (hasWord(q, 'diagnostic')) {
       return [p('Le diagnostic est gratuit : on évalue ton appareil en magasin, sans frais, avant toute réparation.')];
