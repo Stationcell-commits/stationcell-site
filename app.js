@@ -56,6 +56,9 @@ var PRICES_VISIBLE = true;
   var repairListEl = document.getElementById('repair-list');
   var repairListTitleEl = document.getElementById('repair-list-title');
   var repairListItemsEl = document.getElementById('repair-list-items');
+  var modelPhotoEl = document.getElementById('model-photo');
+  var modelPhotoImgEl = document.getElementById('model-photo-img');
+  var modelPhotoNameEl = document.getElementById('model-photo-name');
 
   var money = new Intl.NumberFormat('fr-CA', { style: 'currency', currency: 'CAD' });
 
@@ -69,6 +72,49 @@ var PRICES_VISIBLE = true;
     return n;
   }
 
+  // Image du modèle sélectionné : une image par génération pour les
+  // modèles courants, image générique de la marque pour le reste.
+  // Consoles et portables génériques : pas d'image (non pertinent).
+  function modelImageFor(brand, model) {
+    var m = normStr(model || '');
+    var match;
+    if (/^iphone (11|12|13|14|15|16)/.test(m)) return 'images/modeles/iphone-' + m.match(/^iphone (\d+)/)[1] + '.jpg';
+    if (/^iphone 17/.test(m)) return 'images/modeles/iphone-16.jpg';
+    if (m.indexOf('ipad') === 0 || m.indexOf('galaxy tab') === 0) return 'images/modeles/ipad.jpg';
+    if (m.indexOf('apple watch') === 0) return 'images/modeles/apple-watch.jpg';
+    if (m.indexOf('macbook') === 0) return 'images/modeles/macbook.jpg';
+    match = m.match(/^galaxy s(22|23|24)\b/);
+    if (match) return 'images/modeles/galaxy-s' + match[1] + '.jpg';
+    if (/^galaxy s(25|26)\b/.test(m)) return 'images/modeles/galaxy-s24.jpg';
+    match = m.match(/^pixel (7|8|9)\b/);
+    if (match) return 'images/modeles/pixel-' + match[1] + '.jpg';
+    if (/^pixel (10|11)\b/.test(m)) return 'images/modeles/pixel-9.jpg';
+    var generics = {
+      'apple': 'generique-apple', 'samsung': 'generique-samsung',
+      'google': 'generique-google', 'huawei': 'generique-huawei', 'lg': 'generique-lg'
+    };
+    if (generics[normStr(brand || '')]) return 'images/modeles/' + generics[normStr(brand)] + '.jpg';
+    if (['sony', 'nintendo', 'microsoft', 'ordinateur portable', 'tous'].indexOf(normStr(brand || '')) !== -1) return null;
+    return 'images/modeles/generique-telephone.jpg';
+  }
+
+  function updateModelPhoto() {
+    if (!modelPhotoEl) return;
+    if (!currentModel) { modelPhotoEl.hidden = true; return; }
+    var brand = currentBrand;
+    if (!brand) {
+      var row = PRICES.find(function (r) { return normStr(r[1]) === normStr(currentModel); });
+      brand = row ? row[0] : '';
+    }
+    var src = modelImageFor(brand, currentModel);
+    if (!src) { modelPhotoEl.hidden = true; return; }
+    modelPhotoImgEl.onerror = function () { modelPhotoEl.hidden = true; };
+    modelPhotoImgEl.src = src;
+    modelPhotoImgEl.alt = (brand ? brand + ' ' : '') + currentModel;
+    modelPhotoNameEl.textContent = (brand ? brand + ' ' : '') + currentModel;
+    modelPhotoEl.hidden = false;
+  }
+
   function resetRepair() {
     repairEl.innerHTML = '';
     repairEl.appendChild(el('option', 'Choisir une réparation', ''));
@@ -77,6 +123,7 @@ var PRICES_VISIBLE = true;
     resultEl.hidden = true;
     repairListEl.hidden = true;
     repairListItemsEl.innerHTML = '';
+    if (modelPhotoEl) modelPhotoEl.hidden = true;
   }
 
   // Toutes les réparations du modèle, avec leur prix — comme chez Micro-Techno :
@@ -164,6 +211,7 @@ var PRICES_VISIBLE = true;
     });
     repairEl.disabled = false;
     renderRepairList();
+    updateModelPhoto();
   }
 
   function updateCount() {
