@@ -72,12 +72,38 @@ var PRICES_VISIBLE = true;
     return n;
   }
 
-  // Image du modèle sélectionné : une image par génération pour les
-  // modèles courants, image générique de la marque pour le reste.
+  // Image du modèle sélectionné : une photo officielle par modèle exact
+  // pour les variantes courantes (Pro, Pro Max, mini, Plus, Ultra…),
+  // repli sur l'image de la génération, puis générique de la marque.
   // Consoles et portables génériques : pas d'image (non pertinent).
+  var MODEL_IMAGES = {
+    'iphone 11 pro': 'iphone-11-pro', 'iphone 11 pro max': 'iphone-11-pro-max',
+    'iphone 12 mini': 'iphone-12-mini', 'iphone 12 pro': 'iphone-12-pro',
+    'iphone 12 pro max': 'iphone-12-pro-max',
+    'iphone 13 mini': 'iphone-13-mini', 'iphone 13 pro': 'iphone-13-pro',
+    'iphone 13 pro max': 'iphone-13-pro-max',
+    'iphone 14 plus': 'iphone-14-plus', 'iphone 14 pro': 'iphone-14-pro',
+    'iphone 14 pro max': 'iphone-14-pro-max',
+    'iphone 15 plus': 'iphone-15-plus', 'iphone 15 pro': 'iphone-15-pro',
+    'iphone 15 pro max': 'iphone-15-pro-max',
+    'iphone 16 plus': 'iphone-16-plus', 'iphone 16 pro': 'iphone-16-pro',
+    'iphone 16 pro max': 'iphone-16-pro-max', 'iphone 16e': 'iphone-16e',
+    'galaxy s22 plus': 'galaxy-s22-plus', 'galaxy s22+': 'galaxy-s22-plus',
+    'galaxy s22 ultra': 'galaxy-s22-ultra',
+    'galaxy s23 plus': 'galaxy-s23-plus', 'galaxy s23+': 'galaxy-s23-plus',
+    'galaxy s23 ultra': 'galaxy-s23-ultra',
+    'galaxy s24 plus': 'galaxy-s24-plus', 'galaxy s24+': 'galaxy-s24-plus',
+    'galaxy s24 ultra': 'galaxy-s24-ultra',
+    'pixel 7 pro': 'pixel-7-pro', 'pixel 7a': 'pixel-7a',
+    'pixel 8 pro': 'pixel-8-pro', 'pixel 8a': 'pixel-8a',
+    'pixel 9 pro': 'pixel-9-pro', 'pixel 9 pro xl': 'pixel-9-pro-xl',
+    'pixel 9a': 'pixel-9a'
+  };
+
   function modelImageFor(brand, model) {
-    var m = normStr(model || '');
+    var m = normStr(model || '').trim();
     var match;
+    if (MODEL_IMAGES[m]) return 'images/modeles/' + MODEL_IMAGES[m] + '.jpg';
     if (/^iphone (11|12|13|14|15|16)/.test(m)) return 'images/modeles/iphone-' + m.match(/^iphone (\d+)/)[1] + '.jpg';
     if (/^iphone 17/.test(m)) return 'images/modeles/iphone-16.jpg';
     if (m.indexOf('ipad') === 0 || m.indexOf('galaxy tab') === 0) return 'images/modeles/ipad.jpg';
