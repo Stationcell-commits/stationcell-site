@@ -398,8 +398,9 @@ section { padding: 48px 0; }
   width: 100%;
   border-radius: var(--radius);
   display: block;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
+  object-position: center 30%;
 }
 .gallery figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 8px; }
 
