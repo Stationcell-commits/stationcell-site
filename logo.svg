@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 170" role="img" aria-labelledby="title desc">
+  <title id="title">StationCell</title>
+  <desc id="desc">Vente, réparation, accessoires</desc>
+  <!-- Recréé d'après l'enseigne réelle du magasin : fond noir (transparent ici pour l'en-tête noir), STATION blanc, CELL orange, téléphone blanc avec éclair orange. -->
+  <rect x="18" y="22" width="76" height="126" rx="18" fill="none" stroke="#ffffff" stroke-width="9"/>
+  <path d="M68 42 L38 92 h20 L50 128 L82 76 H60 Z" fill="#f97316"/>
+  <text x="122" y="92" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="800" letter-spacing="1"><tspan fill="#ffffff">STATION</tspan><tspan fill="#f97316" dx="16">CELL</tspan></text>
+  <text x="125" y="132" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" letter-spacing="4.5" fill="#ffffff">VENTE <tspan fill="#f97316">•</tspan> RÉPARATION <tspan fill="#f97316">•</tspan> ACCESSOIRES</text>
+</svg>

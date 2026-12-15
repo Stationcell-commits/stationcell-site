@@ -1,14 +1,14 @@
-/* StationCell — site vitrine. Mobile d'abord, fond clair, accent sombre/bleu. */
+/* StationCell — site vitrine. Image de marque de l'enseigne réelle : noir, blanc, orange. */
 :root {
   --ink: #111827;
   --muted: #4b5563;
   --line: #e5e7eb;
   --bg: #ffffff;
   --bg-soft: #f3f4f6;
-  --accent: #4d7c0f;
-  --accent-dark: #3f6212;
-  --lime: #b0f000;
-  --violet: #783cfe;
+  --accent: #c2410c;
+  --accent-dark: #9a3412;
+  --orange: #f97316;
+  --orange-dark: #ea580c;
   --star: #f59e0b;
   --radius: 12px;
   --max: 1080px;
@@ -51,8 +51,8 @@ a { color: var(--accent); }
   line-height: 1.2;
   text-align: center;
 }
-.btn-primary { background: var(--lime); color: #111; }
-.btn-primary:hover { background: #a3e635; }
+.btn-primary { background: var(--orange); color: #000; }
+.btn-primary:hover { background: var(--orange-dark); color: #fff; }
 .btn-outline { border-color: var(--ink); color: var(--ink); background: #fff; }
 .btn-outline:hover { background: var(--bg-soft); }
 .btn-lg { padding: 14px 28px; font-size: 1.1rem; }
@@ -76,7 +76,7 @@ a { color: var(--accent); }
   padding-bottom: 8px;
 }
 .brand { display: flex; align-items: center; text-decoration: none; }
-.logo { height: 56px; width: auto; display: block; }
+.logo { height: 50px; width: auto; display: block; }
 .header-actions { display: flex; align-items: center; gap: 12px; }
 .header-actions .phone {
   font-weight: 800;
@@ -87,7 +87,7 @@ a { color: var(--accent); }
 .header-actions .btn { padding: 10px 16px; }
 @media (max-width: 640px) {
   .header-actions .phone { display: none; }
-  .logo { height: 46px; }
+  .logo { height: 42px; }
 }
 
 /* Hero */
@@ -105,7 +105,7 @@ a { color: var(--accent); }
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.85rem;
-  color: var(--lime);
+  color: var(--orange);
   margin-bottom: 10px;
 }
 .lede { font-size: 1.15rem; color: #d1d5db; max-width: 640px; }
@@ -151,8 +151,8 @@ section { padding: 48px 0; }
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--violet);
-  color: #fff;
+  background: var(--orange);
+  color: #000;
   font-weight: 800;
   font-size: 1.25rem;
   margin-bottom: 12px;
@@ -194,14 +194,14 @@ section { padding: 48px 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .chip {
   border: 1px solid var(--accent);
-  background: #f7fee7;
+  background: #fff7ed;
   color: var(--accent-dark);
   border-radius: 999px;
   padding: 6px 12px;
   font-size: 0.9rem;
   cursor: pointer;
 }
-.chip:hover { background: #ecfccb; }
+.chip:hover { background: #ffedd5; }
 
 .price-result {
   margin-top: 20px;
@@ -212,7 +212,7 @@ section { padding: 48px 0; }
   text-align: center;
 }
 .price-label { font-weight: 700; margin-bottom: 4px; }
-.price-value { font-size: clamp(2.5rem, 10vw, 3.5rem); font-weight: 800; line-height: 1.1; margin: 0 0 8px; }
+.price-value { font-size: clamp(2.5rem, 10vw, 3.5rem); font-weight: 800; line-height: 1.1; margin: 0 0 8px; color: var(--orange); }
 .price-tax { font-size: 1.1rem; font-weight: 600; color: #d1d5db; }
 .price-meta { color: #d1d5db; margin-bottom: 16px; }
 .price-cta .btn { margin-top: 4px; }
@@ -283,7 +283,7 @@ section { padding: 48px 0; }
   text-align: left;
 }
 .repair-list li:last-child .repair-row { border-bottom: none; }
-.repair-row:hover { background: #f7fee7; }
+.repair-row:hover { background: #fff7ed; }
 .repair-price { font-weight: 800; white-space: nowrap; }
 
 /* Prendre rendez-vous */
@@ -321,8 +321,8 @@ section { padding: 48px 0; }
 .booking-note { color: var(--muted); font-size: 0.95rem; margin: 0; }
 .booking-error { color: #b91c1c; font-weight: 700; margin: 0; }
 .booking-sent {
-  background: #dcfce7;
-  border: 1px solid #86efac;
+  background: #fff7ed;
+  border: 1px solid #fdba74;
   border-radius: 8px;
   padding: 12px 16px;
   margin: 0;
@@ -410,12 +410,13 @@ section { padding: 48px 0; }
   color: #d1d5db;
   padding: 32px 0;
   font-size: 0.95rem;
-}.site-footer a { color: var(--lime); }
+}.site-footer a { color: var(--orange); }
 .footer-grid { display: grid; gap: 20px; }
 @media (min-width: 720px) {
   .footer-grid { grid-template-columns: repeat(4, 1fr); }
 }
-.footer-brand { font-size: 1.25rem; font-weight: 800; color: #fff; margin-bottom: 2px; }
+.footer-brand { font-size: 1.25rem; font-weight: 800; letter-spacing: .02em; color: #fff; margin-bottom: 2px; }
+.footer-brand .brand-cell { color: var(--orange); }
 .footer-slogan { font-size: 0.8rem; letter-spacing: 0.06em; color: #9ca3af; }
 .site-footer p { margin-bottom: 6px; }
 
@@ -429,7 +430,7 @@ section { padding: 48px 0; }
   align-items: center;
   gap: 8px;
   padding: 12px 18px;
-  border: 2px solid var(--lime);
+  border: 2px solid var(--orange);
   border-radius: 999px;
   background: #000;
   color: #fff;
@@ -439,7 +440,7 @@ section { padding: 48px 0; }
   cursor: pointer;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
 }
-.chat-fab-icon { color: var(--lime); flex-shrink: 0; }
+.chat-fab-icon { color: var(--orange); flex-shrink: 0; }
 .chat-panel[hidden] { display: none; }
 .chat-panel {
   position: fixed;
@@ -493,7 +494,7 @@ section { padding: 48px 0; }
 .chat-msg p:last-child { margin-bottom: 0; }
 .chat-user {
   align-self: flex-end;
-  background: var(--lime);
+  background: var(--orange);
   color: #111;
   border-bottom-right-radius: 4px;
 }
@@ -521,7 +522,7 @@ section { padding: 48px 0; }
   padding: 6px 12px;
   border: none;
   border-radius: 999px;
-  background: var(--lime);
+  background: var(--orange);
   color: #111;
   font-family: inherit;
   font-size: 0.85rem;
@@ -564,7 +565,7 @@ section { padding: 48px 0; }
   height: 44px;
   border: none;
   border-radius: 50%;
-  background: var(--lime);
+  background: var(--orange);
   color: #111;
   font-size: 1.1rem;
   cursor: pointer;
@@ -578,11 +579,11 @@ section { padding: 48px 0; }
 /* Navigation principale (site plusieurs pages) */
 .main-nav { display: flex; align-items: center; gap: 18px; }
 .main-nav > a { color: #fff; text-decoration: none; font-weight: 700; white-space: nowrap; }
-.main-nav > a:hover, .main-nav > a[aria-current="page"] { color: var(--lime); }
+.main-nav > a:hover, .main-nav > a[aria-current="page"] { color: var(--orange); }
 .services-menu { position: relative; color: #fff; font-weight: 700; }
 .services-menu summary { cursor: pointer; list-style: none; white-space: nowrap; }
 .services-menu summary::-webkit-details-marker { display: none; }
-.services-menu summary::after { content: " ▾"; color: var(--lime); }
+.services-menu summary::after { content: " ▾"; color: var(--orange); }
 .services-links {
   position: absolute; right: 0; top: calc(100% + 10px); z-index: 20;
   display: grid; min-width: 240px; padding: 8px;
@@ -590,9 +591,9 @@ section { padding: 48px 0; }
   box-shadow: 0 12px 32px rgba(0,0,0,.35);
 }
 .services-links a { color: #fff; text-decoration: none; padding: 9px 10px; border-radius: 8px; }
-.services-links a:hover { background: rgba(176,240,0,.14); color: var(--lime); }
+.services-links a:hover { background: rgba(249,115,22,.16); color: var(--orange); }
 .menu-toggle {
-  display: none; padding: 9px 14px; border: 2px solid var(--lime); border-radius: 999px;
+  display: none; padding: 9px 14px; border: 2px solid var(--orange); border-radius: 999px;
   background: transparent; color: #fff; font: inherit; font-weight: 800; cursor: pointer;
 }
 @media (max-width: 900px) {
@@ -620,7 +621,7 @@ section { padding: 48px 0; }
 .price-table thead th { background: #000; color: #fff; }
 .price-table tbody th { font-weight: 700; }
 .price-table tbody tr:last-child th, .price-table tbody tr:last-child td { border-bottom: none; }
-.price-table tbody tr:hover { background: #f7fee7; }
+.price-table tbody tr:hover { background: #fff7ed; }
 .table-price { font-weight: 800; color: var(--accent-dark); text-decoration: none; white-space: nowrap; }
 .table-price:hover { text-decoration: underline; }
 .table-na { color: var(--muted); }
