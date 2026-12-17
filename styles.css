@@ -78,6 +78,13 @@ a { color: var(--accent); }
 .brand { display: flex; align-items: center; text-decoration: none; }
 .logo { height: 50px; width: auto; display: block; }
 .header-actions { display: flex; align-items: center; gap: 12px; }
+.holiday-banner {
+  background: var(--orange);
+  color: #000;
+  text-align: center;
+  font-weight: 700;
+  padding: 10px 16px;
+}
 .header-actions .phone {
   font-weight: 800;
   color: #fff;
@@ -632,3 +639,75 @@ section { padding: 48px 0; }
   .header-actions .phone { display: none; }
   .main-nav { gap: 12px; }
 }
+
+/* ===== Thème des Fêtes 2026 (temporaire, réversible : retirer tout ce bloc après le 1er janvier 2027) ===== */
+/* Bandeau des Fêtes : rouge profond et doré, dans l'esprit noir/blanc/orange de la marque. */
+.holiday-banner {
+  background: linear-gradient(90deg, #7f1d1d, #b91c1c 50%, #7f1d1d);
+  color: #fff;
+  border-bottom: 2px solid #d4af37;
+  letter-spacing: 0.01em;
+}
+/* Guirlande de lumières discrète sous l'en-tête noir. */
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 6px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 6px 3px, #f87171 2.5px, transparent 3.5px),
+    radial-gradient(circle at 30px 3px, #fbbf24 2.5px, transparent 3.5px),
+    radial-gradient(circle at 54px 3px, #4ade80 2.5px, transparent 3.5px),
+    radial-gradient(circle at 78px 3px, var(--orange) 2.5px, transparent 3.5px);
+  background-size: 96px 6px;
+  background-repeat: repeat-x;
+  animation: holiday-twinkle 2.4s ease-in-out infinite alternate;
+}
+@keyframes holiday-twinkle {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+/* Neige légère en CSS pur, deux couches, sans librairie ni JavaScript. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -120px 0 0 0;
+  pointer-events: none;
+  z-index: 60;
+  background-repeat: repeat;
+}
+body::before {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 1.6px, transparent 2.2px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.6) 1.1px, transparent 1.7px);
+  background-size: 180px 180px, 120px 120px;
+  background-position: 0 0, 60px 40px;
+  animation: holiday-snow 14s linear infinite;
+}
+body::after {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.75) 2.4px, transparent 3.2px),
+    radial-gradient(circle, rgba(212, 175, 55, 0.5) 1.4px, transparent 2px);
+  background-size: 260px 260px, 200px 200px;
+  background-position: 40px 0, 120px 80px;
+  animation: holiday-snow 22s linear infinite;
+}
+@keyframes holiday-snow {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(24px, 240px, 0); }
+}
+/* Accent doré subtil dans le hero, sans toucher au contenu. */
+.hero .eyebrow { color: #fbbf24; }
+/* Respect des préférences de mouvement réduit : aucune animation. */
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  .site-header::after { animation: none; }
+  body::before,
+  body::after { display: none; }
+}
+/* ===== Fin du thème des Fêtes 2026 ===== */
