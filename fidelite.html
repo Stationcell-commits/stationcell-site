@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carte de fidélité | StationCell Verdun</title>
+<meta name="description" content="Inscris-toi à la carte de fidélité StationCell à Verdun : 5 achats, réparations comprises, et tu reçois 20 $ gratuit. Carte sur ton téléphone, ajoutable à Google Wallet.">
+<link rel="canonical" href="https://stationcell.ca/fidelite">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg?v=20261215" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=20261217c">
+
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="/" aria-label="StationCell — accueil"><img src="logo.svg?v=20261215" alt="StationCell — Vente, réparation, accessoires" class="logo"></a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+      <a href="/">Accueil</a><a href="/prix">Prix</a><a href="/rendez-vous">Rendez-vous</a><a href="/fidelite" aria-current="page">Fidélité</a><a href="/contact">Contact</a>
+      <details class="services-menu"><summary>Services</summary><div class="services-links"><a href="/reparation-ecran-iphone-verdun">Écran iPhone</a><a href="/remplacement-batterie-iphone-verdun">Batterie iPhone</a><a href="/reparation-ecran-samsung-verdun">Écran Samsung</a><a href="/reparation-ecran-pixel-verdun">Écran Pixel</a><a href="/reparation-ipad-verdun">Réparation iPad</a><a href="/accessoires">Accessoires</a></div></details>
+    </nav>
+    <nav class="header-actions" aria-label="Actions rapides">
+      <a class="phone" href="tel:+15143471878">514-347-1878</a>
+      <a class="btn btn-primary" href="/rendez-vous">Prendre rendez-vous</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+<section class="page-hero"><div class="wrap"><p class="eyebrow">StationCell — Verdun</p><h1>Carte de fidélité</h1><p class="lede">5 achats, réparations comprises, et tu reçois <strong>20 $ gratuit</strong>. Inscris-toi en 30 secondes, ta carte arrive sur ton téléphone.</p></div></section>
+  <section class="booking" id="fidelite">
+    <div class="wrap">
+      <h2>Je m'inscris</h2>
+      <p class="section-sub">Entre ton nom et ton numéro de téléphone ou ton courriel. On génère ta carte tout de suite, sans mot de passe. Déjà inscrit ? Entre les mêmes informations, on te redonne ta carte.</p>
+      <form class="booking-form" id="loyalty-form" novalidate>
+        <div class="field field-wide">
+          <label for="loy-name">Ton nom *</label>
+          <input id="loy-name" name="name" type="text" autocomplete="name" placeholder="Ex. : Marie Tremblay" required>
+        </div>
+        <div class="field">
+          <label for="loy-phone">Téléphone</label>
+          <input id="loy-phone" name="phone" type="tel" autocomplete="tel" placeholder="514-555-0000">
+        </div>
+        <div class="field">
+          <label for="loy-email">ou courriel</label>
+          <input id="loy-email" name="email" type="email" autocomplete="email" placeholder="toi@exemple.com">
+        </div>
+        <p class="booking-error" id="loyalty-error" role="alert" hidden></p>
+        <p class="booking-submit"><button class="btn btn-primary btn-lg" type="submit" id="loyalty-submit">Créer ma carte de fidélité</button></p>
+        <p class="booking-note">À chaque achat payé en boutique (réparation ou accessoire), présente ta carte : on la scanne et ton compteur avance. Au 5e achat, 20 $ de crédit sur ton prochain achat.</p>
+      </form>
+      <div id="loyalty-card" hidden style="max-width:480px;margin:24px auto;background:#000;color:#fff;border-radius:16px;padding:24px;text-align:center">
+        <p style="margin:0;font-weight:800;font-size:22px">STATION<span style="color:#f97316">CELL</span></p>
+        <p style="margin:4px 0 16px;color:#ccc">Carte de fidélité</p>
+        <p id="loyalty-hello" style="font-size:18px;margin:0 0 8px"></p>
+        <p id="loyalty-stamps" style="font-size:28px;letter-spacing:6px;margin:0"></p>
+        <p id="loyalty-count" style="margin:8px 0"></p>
+        <p id="loyalty-credit" style="margin:8px 0;font-weight:700;color:#f97316"></p>
+        <div id="loyalty-barcode" style="background:#fff;border-radius:8px;padding:12px;margin:16px 0"></div>
+        <p style="color:#ccc;margin:0 0 16px">Présente ce code-barres à la caisse</p>
+        <p><a class="btn btn-primary btn-lg" id="loyalty-wallet" href="#" target="_blank" rel="noopener" hidden>Ajouter à Google Wallet</a></p>
+        <p><a class="btn btn-outline btn-lg" id="loyalty-link" href="#" target="_blank" rel="noopener">Ouvrir ma carte</a></p>
+        <p style="color:#ccc">Garde ce lien dans tes favoris, c'est ta carte.</p>
+      </div>
+    </div>
+  </section>
+<section class="practical"><div class="wrap"><h2>Infos pratiques</h2><div class="cards info-cards">
+<article class="card"><h3>Adresse</h3><p>4535 rue Wellington<br>Verdun, QC H4G 1W8</p><p><a class="link" href="https://share.google/E9RodpcUHLJgaOcJP" target="_blank" rel="noopener">Itinéraire</a></p></article>
+<article class="card"><h3>Heures d’ouverture</h3><p>Lundi — mercredi : 10 h – 18 h<br>Jeudi — vendredi : 10 h – 19 h<br>Samedi — dimanche : 10 h – 17 h</p></article>
+<article class="card"><h3>Téléphone</h3><p><a href="tel:+15143471878">514-347-1878</a></p><p>Diagnostic gratuit en magasin.</p></article>
+</div></div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div><p class="footer-brand">STATION <span class="brand-cell">CELL</span></p><p class="footer-slogan">VENTE • RÉPARATION • ACCESSOIRES</p></div>
+    <div><p>4535 rue Wellington, Verdun, QC H4G 1W8<br><a href="tel:+15143471878">514-347-1878</a></p></div>
+    <div><p>Lun. – mer. : 10 h – 18 h<br>Jeu. – ven. : 10 h – 19 h<br>Sam. – dim. : 10 h – 17 h</p></div>
+    <div><p><a href="/prix">Prix</a> · <a href="/rendez-vous">Rendez-vous</a> · <a href="/contact">Contact</a><br><a href="https://share.google/E9RodpcUHLJgaOcJP" target="_blank" rel="noopener">Voir StationCell sur Google</a><br><a href="https://g.page/r/CduAfbGO0hauEBM/review" target="_blank" rel="noopener">Laisser un avis</a></p></div>
+  </div>
+</footer>
+<!-- Chat d'aide : répond avec les prix du catalogue, sans rien inventer -->
+<div class="chat" id="chat">
+  <button class="chat-fab" id="chat-fab" type="button" aria-expanded="false" aria-controls="chat-panel">
+    <svg class="chat-fab-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Besoin d'aide&nbsp;?</span>
+  </button>
+  <div class="chat-panel" id="chat-panel" hidden>
+    <div class="chat-head">
+      <strong>StationCell — Aide</strong>
+      <button class="chat-close" id="chat-close" type="button" aria-label="Fermer le chat">✕</button>
+    </div>
+    <div class="chat-log" id="chat-log" aria-live="polite"></div>
+    <div class="chat-chips" id="chat-chips">
+      <button class="chip chat-chip" type="button">Écran iPhone 13</button>
+      <button class="chip chat-chip" type="button">Horaires</button>
+      <button class="chip chat-chip" type="button">Diagnostic gratuit</button>
+    </div>
+    <form class="chat-form" id="chat-form">
+      <label class="chat-label" for="chat-input">Ta question</label>
+      <input class="chat-input" id="chat-input" type="text" placeholder="Ex. : écran iPhone 13…" autocomplete="off">
+      <button class="chat-send" id="chat-send" type="submit" aria-label="Envoyer">➤</button>
+    </form>
+  </div>
+</div>
+<script src="barcode.js?v=20261217"></script>
+<script>
+(function(){
+  var form=document.getElementById('loyalty-form');
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var err=document.getElementById('loyalty-error'); err.hidden=true;
+    var name=document.getElementById('loy-name').value.trim();
+    var phone=document.getElementById('loy-phone').value.trim();
+    var email=document.getElementById('loy-email').value.trim();
+    if(!name||(!phone&&!email)){err.textContent='Entre ton nom et ton numéro de téléphone ou ton courriel.';err.hidden=false;return;}
+    var btn=document.getElementById('loyalty-submit'); btn.disabled=true; btn.textContent='Un moment…';
+    fetch('https://openrepairpos.stationcell.workers.dev/api/loyalty/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,phone:phone,email:email})})
+    .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Ça n\'a pas marché, réessaie.');return d;});})
+    .then(function(d){
+      form.hidden=true;
+      var card=document.getElementById('loyalty-card'); card.hidden=false;
+      document.getElementById('loyalty-hello').textContent=(d.existing?'Bon retour, ':'Bienvenue, ')+d.first_name+' !';
+      var stamps=''; for(var i=0;i<d.goal;i++) stamps+= i<d.purchases?'●':'○';
+      document.getElementById('loyalty-stamps').textContent=stamps;
+      document.getElementById('loyalty-count').textContent=d.purchases+'/'+d.goal+' achats — encore '+(d.goal-d.purchases)+' pour ton '+d.reward+' $ gratuit';
+      document.getElementById('loyalty-credit').textContent=d.credit>0?('Crédit disponible : '+Number(d.credit).toFixed(2)+' $'):'';
+      document.getElementById('loyalty-barcode').innerHTML=window.code128SVG?window.code128SVG(d.code):'';
+      var link=document.getElementById('loyalty-link'); link.href=d.loyalty_url;
+      if(d.google_wallet_url){var w=document.getElementById('loyalty-wallet');w.href=d.google_wallet_url;w.hidden=false;}
+      card.scrollIntoView({behavior:'smooth'});
+    })
+    .catch(function(e){err.textContent=e.message;err.hidden=false;btn.disabled=false;btn.textContent='Créer ma carte de fidélité';});
+  });
+})();
+</script>
+<script src="prices.js?v=20261214b"></script>
+<script src="app.js?v=20261213f"></script>
+</body>
+</html>
