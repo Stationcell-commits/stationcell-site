@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carte de fidélité | StationCell Verdun</title>
-<meta name="description" content="Inscris-toi à la carte de fidélité StationCell à Verdun : 1 $ dépensé avant taxes = 1 point, 100 points = 10 $ de rabais. Carte sur ton téléphone, ajoutable à Google Wallet.">
+<meta name="description" content="Inscris-toi à la carte de fidélité StationCell à Verdun : 10 % de rabais sur ton premier achat, jusqu’à 20 $, puis 1 $ dépensé avant taxes = 1 point, 100 points = 10 $ de rabais. Carte sur ton téléphone, ajoutable à Google Wallet.">
 <link rel="canonical" href="https://stationcell.ca/fidelite">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.svg?v=20261215" type="image/svg+xml">
@@ -27,7 +27,7 @@
   </div>
 </header>
 <main id="top">
-<section class="page-hero"><div class="wrap"><p class="eyebrow">StationCell — Verdun</p><h1>Carte de fidélité</h1><p class="lede"><strong>1 $ dépensé avant taxes = 1 point</strong>, réparations comprises, et <strong>100 points = 10 $ de rabais</strong>. Inscris-toi en 30 secondes, ta carte arrive sur ton téléphone.</p></div></section>
+<section class="page-hero"><div class="wrap"><p class="eyebrow">StationCell — Verdun</p><h1>Carte de fidélité</h1><p class="lede"><strong>10 % de rabais sur ton premier achat, jusqu’à 20 $</strong> à l'inscription, puis <strong>1 $ dépensé avant taxes = 1 point</strong>, réparations comprises, et <strong>100 points = 10 $ de rabais</strong>. Inscris-toi en 30 secondes, ta carte arrive sur ton téléphone.</p></div></section>
   <section class="booking" id="fidelite">
     <div class="wrap">
       <h2>Je m'inscris</h2>
@@ -47,7 +47,7 @@
         </div>
         <p class="booking-error" id="loyalty-error" role="alert" hidden></p>
         <p class="booking-submit"><button class="btn btn-primary btn-lg" type="submit" id="loyalty-submit">Créer ma carte de fidélité</button></p>
-        <p class="booking-note">À chaque achat payé en boutique (réparation ou accessoire), présente ta carte : on la scanne et tes points s'ajoutent, 1 point par dollar avant taxes. À 100 points, tu as 10 $ de rabais sur un prochain achat (rabais appliqué avant taxes).</p>
+        <p class="booking-note">Ton rabais de bienvenue de 10 % s'applique une seule fois, sur ton premier achat, jusqu’à 20 $ de rabais (avant taxes, non cumulable avec un rabais en points). Ensuite, à chaque achat payé en boutique (réparation ou accessoire), présente ta carte : on la scanne et tes points s'ajoutent, 1 point par dollar avant taxes. À 100 points, tu as 10 $ de rabais sur un prochain achat (rabais appliqué avant taxes).</p>
       </form>
       <div id="loyalty-card" hidden style="max-width:480px;margin:24px auto;background:#000;color:#fff;border-radius:16px;padding:24px;text-align:center">
         <p style="margin:0;font-weight:800;font-size:22px">STATION<span style="color:#f97316">CELL</span></p>
@@ -122,7 +122,7 @@
       document.getElementById('loyalty-hello').textContent=(d.existing?'Bon retour, ':'Bienvenue, ')+d.first_name+' !';
       document.getElementById('loyalty-stamps').textContent=d.points+' points';
       document.getElementById('loyalty-count').textContent='1 $ avant taxes = 1 point · 100 points = '+d.reward+' $ de rabais'+(d.redeemable>0?'':' — encore '+d.points_to_next+' points pour ton prochain rabais');
-      document.getElementById('loyalty-credit').textContent=d.redeemable>0?('Rabais disponible : '+Number(d.redeemable).toFixed(2)+' $'):'';
+      document.getElementById('loyalty-credit').textContent=d.welcome_discount_available?'Rabais de bienvenue disponible : 10 % sur ton premier achat, jusqu’à 20 $':(d.redeemable>0?('Rabais disponible : '+Number(d.redeemable).toFixed(2)+' $'):'');
       document.getElementById('loyalty-barcode').innerHTML=window.code128SVG?window.code128SVG(d.code):'';
       var link=document.getElementById('loyalty-link'); link.href=d.loyalty_url;
       if(d.google_wallet_url){var w=document.getElementById('loyalty-wallet');w.href=d.google_wallet_url;w.hidden=false;}

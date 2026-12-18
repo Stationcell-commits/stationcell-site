@@ -22,7 +22,8 @@
         '<button class="loyalty-popup-close" type="button" aria-label="Fermer">✕</button>' +
         '<p class="loyalty-popup-eyebrow">Station<span>Cell</span> · Verdun</p>' +
         '<h2 id="loyalty-popup-title">Programme de fidélité</h2>' +
-        '<p class="loyalty-popup-points"><strong>1 $ avant taxes = 1 point</strong><br>' +
+        '<p class="loyalty-popup-points"><strong>10 % de rabais sur ton premier achat, jusqu’à 20 $</strong><br>' +
+        '<strong>1 $ avant taxes = 1 point</strong><br>' +
         '<strong>100 points = 10 $ de rabais</strong></p>' +
         '<p class="loyalty-popup-text">Réparations et accessoires compris. Ta carte gratuite, directement sur ton téléphone.</p>' +
         '<a class="loyalty-popup-cta" href="/fidelite">Créer ma carte gratuite</a>' +
