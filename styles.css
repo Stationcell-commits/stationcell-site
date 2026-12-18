@@ -732,3 +732,58 @@ body::after {
   body::after { display: none; }
 }
 /* ===== Fin du thème des Fêtes 2026 ===== */
+
+/* ===== Popup fidélité (accueil) ===== */
+body.loyalty-popup-open { overflow: hidden; }
+.loyalty-popup-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; background: rgba(0, 0, 0, 0.62);
+  opacity: 0; transition: opacity 0.25s ease;
+}
+.loyalty-popup-overlay.is-visible { opacity: 1; }
+.loyalty-popup {
+  position: relative; width: 100%; max-width: 380px;
+  background: #111; color: #fff; border: 1px solid #2a2a2a;
+  border-top: 4px solid #f97316; border-radius: 18px;
+  padding: 28px 24px 22px; text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.25s ease;
+}
+.loyalty-popup-overlay.is-visible .loyalty-popup { transform: none; }
+.loyalty-popup-close {
+  position: absolute; top: 8px; right: 8px;
+  width: 40px; height: 40px; border: 0; border-radius: 50%;
+  background: transparent; color: #d4d4d4; font-size: 18px; cursor: pointer;
+}
+.loyalty-popup-close:hover, .loyalty-popup-close:focus-visible { color: #fff; background: #262626; }
+.loyalty-popup-eyebrow {
+  margin: 0 0 6px; font-size: 13px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: #e5e5e5;
+}
+.loyalty-popup-eyebrow span { color: #f97316; }
+.loyalty-popup h2 { margin: 0 0 14px; font-size: 26px; line-height: 1.15; color: #fff; }
+.loyalty-popup-points {
+  margin: 0 0 12px; padding: 14px 10px; border-radius: 12px;
+  background: #1c1c1c; border: 1px solid #fbbf24;
+  font-size: 18px; line-height: 1.5; color: #fff;
+}
+.loyalty-popup-points strong:last-child { color: #fbbf24; }
+.loyalty-popup-text { margin: 0 0 18px; color: #d4d4d4; font-size: 15px; line-height: 1.45; }
+.loyalty-popup-cta {
+  display: block; padding: 14px 18px; border-radius: 12px;
+  background: #f97316; color: #111; font-weight: 800; font-size: 16px;
+  text-decoration: none;
+}
+.loyalty-popup-cta:hover, .loyalty-popup-cta:focus-visible { background: #fb923c; }
+.loyalty-popup-later {
+  margin-top: 10px; padding: 10px 16px; border: 0; background: transparent;
+  color: #a3a3a3; font-size: 15px; cursor: pointer; text-decoration: underline;
+}
+.loyalty-popup-later:hover, .loyalty-popup-later:focus-visible { color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .loyalty-popup-overlay, .loyalty-popup { transition: none; }
+  .loyalty-popup { transform: none; }
+}
+/* ===== Fin popup fidélité ===== */
