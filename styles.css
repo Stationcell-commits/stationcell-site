@@ -640,150 +640,45 @@ section { padding: 48px 0; }
   .main-nav { gap: 12px; }
 }
 
-/* ===== Thème des Fêtes 2026 (temporaire, réversible : retirer tout ce bloc après le 1er janvier 2027) ===== */
-/* Bandeau des Fêtes : rouge profond et doré, dans l'esprit noir/blanc/orange de la marque. */
-.holiday-banner {
-  background: linear-gradient(90deg, #7f1d1d, #b91c1c 50%, #7f1d1d);
-  color: #fff;
-  border-bottom: 2px solid #d4af37;
-  letter-spacing: 0.01em;
-}
-/* Guirlande sous l'en-tête noir : lumières scintillantes et sapins / pères Noël accrochés en alternance, léger balancement. */
+
+
+
+
+
+/* ===== Thème des Fêtes 2026 (neige + guirlande conservées à la demande de Mehdi, 19 déc.) ===== */
 .site-header::after {
   content: "🎄 🎅 🎄 🎅 🎄 🎅 🎄 🎅 🎄 🎅 🎄 🎅 🎄 🎅 🎄 🎅 🎄 🎅 🎄 🎅";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -30px;
-  height: 34px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-align: center;
-  font-size: 19px;
-  line-height: 34px;
-  letter-spacing: 2.1em;
-  text-indent: 2.1em;
-  pointer-events: none;
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45));
+  position: absolute; left: 0; right: 0; bottom: -30px; height: 34px;
+  overflow: hidden; white-space: nowrap; text-align: center;
+  font-size: 19px; line-height: 34px; letter-spacing: 2.1em; text-indent: 2.1em;
+  pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,.45));
   background:
     radial-gradient(circle at 6px 3px, #f87171 2.5px, transparent 3.5px),
     radial-gradient(circle at 30px 3px, #fbbf24 2.5px, transparent 3.5px),
     radial-gradient(circle at 54px 3px, #4ade80 2.5px, transparent 3.5px),
     radial-gradient(circle at 78px 3px, var(--orange) 2.5px, transparent 3.5px);
-  background-size: 96px 6px;
-  background-repeat: repeat-x;
-  transform-origin: 50% 0;
-  animation: holiday-swing 3.2s ease-in-out infinite alternate;
+  background-size: 96px 6px; background-repeat: repeat-x;
+  transform-origin: 50% 0; animation: holiday-swing 3.2s ease-in-out infinite alternate;
 }
-@keyframes holiday-swing {
-  from { transform: rotate(-1.1deg); }
-  to { transform: rotate(1.1deg); }
-}
-@media (max-width: 600px) {
-  .site-header::after {
-    font-size: 16px;
-    letter-spacing: 1.5em;
-    text-indent: 1.5em;
-    bottom: -26px;
-    height: 30px;
-    line-height: 30px;
-  }
-}
-/* Espace pour que les décorations accrochées ne couvrent pas le texte du bandeau. */
+@keyframes holiday-swing { from { transform: rotate(-1.1deg); } to { transform: rotate(1.1deg); } }
+@media (max-width: 600px) { .site-header::after { font-size: 16px; letter-spacing: 1.5em; text-indent: 1.5em; bottom: -26px; height: 30px; line-height: 30px; } }
 .holiday-banner { padding-top: 38px; }
-/* Neige légère en CSS pur, deux couches, sans librairie ni JavaScript. */
-body::before,
-body::after {
-  content: "";
-  position: fixed;
-  inset: -120px 0 0 0;
-  pointer-events: none;
-  z-index: 60;
-  background-repeat: repeat;
-}
-body::before {
-  background-image:
-    radial-gradient(circle, rgba(255, 255, 255, 0.9) 1.6px, transparent 2.2px),
-    radial-gradient(circle, rgba(255, 255, 255, 0.6) 1.1px, transparent 1.7px);
-  background-size: 180px 180px, 120px 120px;
-  background-position: 0 0, 60px 40px;
-  animation: holiday-snow 14s linear infinite;
-}
-body::after {
-  background-image:
-    radial-gradient(circle, rgba(255, 255, 255, 0.75) 2.4px, transparent 3.2px),
-    radial-gradient(circle, rgba(212, 175, 55, 0.5) 1.4px, transparent 2px);
-  background-size: 260px 260px, 200px 200px;
-  background-position: 40px 0, 120px 80px;
-  animation: holiday-snow 22s linear infinite;
-}
-@keyframes holiday-snow {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(24px, 240px, 0); }
-}
-/* Accent doré subtil dans le hero, sans toucher au contenu. */
-.hero .eyebrow { color: #fbbf24; }
-/* Respect des préférences de mouvement réduit : aucune animation. */
-@media (prefers-reduced-motion: reduce) {
-  body::before,
-  body::after,
-  .site-header::after { animation: none; }
-  body::before,
-  body::after { display: none; }
-}
-/* ===== Fin du thème des Fêtes 2026 ===== */
+body::before, body::after { content: ""; position: fixed; inset: -120px 0 0 0; pointer-events: none; z-index: 60; background-repeat: repeat; }
+body::before { background-image: radial-gradient(circle, rgba(255,255,255,.9) 1.6px, transparent 2.2px), radial-gradient(circle, rgba(255,255,255,.6) 1.1px, transparent 1.7px); background-size: 180px 180px, 120px 120px; background-position: 0 0, 60px 40px; animation: holiday-snow 14s linear infinite; }
+body::after { background-image: radial-gradient(circle, rgba(255,255,255,.75) 2.4px, transparent 3.2px), radial-gradient(circle, rgba(212,175,55,.5) 1.4px, transparent 2px); background-size: 260px 260px, 200px 200px; background-position: 40px 0, 120px 80px; animation: holiday-snow 22s linear infinite; }
+@keyframes holiday-snow { from { transform: translate3d(0,0,0); } to { transform: translate3d(24px,240px,0); } }
+@media (prefers-reduced-motion: reduce) { body::before, body::after, .site-header::after { animation: none; } body::before, body::after { display: none; } }
+/* ===== Fin thème des Fêtes ===== */
 
-/* ===== Popup fidélité (accueil) ===== */
-body.loyalty-popup-open { overflow: hidden; }
-.loyalty-popup-overlay {
-  position: fixed; inset: 0; z-index: 200;
-  display: flex; align-items: center; justify-content: center;
-  padding: 16px; background: rgba(0, 0, 0, 0.62);
-  opacity: 0; transition: opacity 0.25s ease;
-}
-.loyalty-popup-overlay.is-visible { opacity: 1; }
-.loyalty-popup {
-  position: relative; width: 100%; max-width: 380px;
-  background: #111; color: #fff; border: 1px solid #2a2a2a;
-  border-top: 4px solid #f97316; border-radius: 18px;
-  padding: 28px 24px 22px; text-align: center;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-  transform: translateY(14px) scale(0.98);
-  transition: transform 0.25s ease;
-}
-.loyalty-popup-overlay.is-visible .loyalty-popup { transform: none; }
-.loyalty-popup-close {
-  position: absolute; top: 8px; right: 8px;
-  width: 40px; height: 40px; border: 0; border-radius: 50%;
-  background: transparent; color: #d4d4d4; font-size: 18px; cursor: pointer;
-}
-.loyalty-popup-close:hover, .loyalty-popup-close:focus-visible { color: #fff; background: #262626; }
-.loyalty-popup-eyebrow {
-  margin: 0 0 6px; font-size: 13px; font-weight: 700;
-  letter-spacing: 0.14em; text-transform: uppercase; color: #e5e5e5;
-}
-.loyalty-popup-eyebrow span { color: #f97316; }
-.loyalty-popup h2 { margin: 0 0 14px; font-size: 26px; line-height: 1.15; color: #fff; }
-.loyalty-popup-points {
-  margin: 0 0 12px; padding: 14px 10px; border-radius: 12px;
-  background: #1c1c1c; border: 1px solid #fbbf24;
-  font-size: 18px; line-height: 1.5; color: #fff;
-}
-.loyalty-popup-points strong:last-child { color: #fbbf24; }
-.loyalty-popup-text { margin: 0 0 18px; color: #d4d4d4; font-size: 15px; line-height: 1.45; }
-.loyalty-popup-cta {
-  display: block; padding: 14px 18px; border-radius: 12px;
-  background: #f97316; color: #111; font-weight: 800; font-size: 16px;
-  text-decoration: none;
-}
-.loyalty-popup-cta:hover, .loyalty-popup-cta:focus-visible { background: #fb923c; }
-.loyalty-popup-later {
-  margin-top: 10px; padding: 10px 16px; border: 0; background: transparent;
-  color: #a3a3a3; font-size: 15px; cursor: pointer; text-decoration: underline;
-}
-.loyalty-popup-later:hover, .loyalty-popup-later:focus-visible { color: #fff; }
-@media (prefers-reduced-motion: reduce) {
-  .loyalty-popup-overlay, .loyalty-popup { transition: none; }
-  .loyalty-popup { transform: none; }
-}
-/* ===== Fin popup fidélité ===== */
+/* ===== Accueil épuré (19 déc. 2026) ===== */
+.holiday-banner{background:#111;color:#fff;border-bottom:2px solid var(--orange);text-align:center;padding:8px 16px;font-size:.95rem}
+.hero{padding:72px 0 56px}
+section{padding:56px 0}
+.loyalty-block{background:#111;color:#fff;border-radius:18px;padding:36px;text-align:center}
+.loyalty-block h2{color:#fff;margin:0 0 10px}
+.loyalty-block p{color:#d4d4d4;max-width:560px;margin:0 auto 20px}
+.loyalty-block .points{color:#fff;font-size:1.15rem}
+.loyalty-block .points strong{color:var(--orange)}
+.chat-fab{opacity:.92;padding:10px 16px;font-size:.95rem}
+.gallery-grid{grid-template-columns:repeat(2,1fr)}
+@media(max-width:700px){.hero{padding:44px 0 36px}section{padding:40px 0}.loyalty-block{padding:28px 20px}}
