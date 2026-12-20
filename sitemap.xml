@@ -1,14 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://stationcell.ca/</loc></url>
+  <url><loc>https://stationcell.ca/en/</loc></url>
   <url><loc>https://stationcell.ca/prix</loc></url>
+  <url><loc>https://stationcell.ca/en/prix</loc></url>
   <url><loc>https://stationcell.ca/rendez-vous</loc></url>
+  <url><loc>https://stationcell.ca/en/rendez-vous</loc></url>
   <url><loc>https://stationcell.ca/contact</loc></url>
-  <url><loc>https://stationcell.ca/reparation-ecran-iphone-verdun</loc></url>
-  <url><loc>https://stationcell.ca/remplacement-batterie-iphone-verdun</loc></url>
-  <url><loc>https://stationcell.ca/reparation-ecran-samsung-verdun</loc></url>
-  <url><loc>https://stationcell.ca/reparation-ecran-pixel-verdun</loc></url>
-  <url><loc>https://stationcell.ca/reparation-ipad-verdun</loc></url>
-  <url><loc>https://stationcell.ca/accessoires</loc></url>
+  <url><loc>https://stationcell.ca/en/contact</loc></url>
   <url><loc>https://stationcell.ca/fidelite</loc></url>
+  <url><loc>https://stationcell.ca/en/fidelite</loc></url>
+  <url><loc>https://stationcell.ca/accessoires</loc></url>
+  <url><loc>https://stationcell.ca/en/accessoires</loc></url>
+  <url><loc>https://stationcell.ca/reparation-ecran-iphone-verdun</loc></url>
+  <url><loc>https://stationcell.ca/en/reparation-ecran-iphone-verdun</loc></url>
+  <url><loc>https://stationcell.ca/remplacement-batterie-iphone-verdun</loc></url>
+  <url><loc>https://stationcell.ca/en/remplacement-batterie-iphone-verdun</loc></url>
+  <url><loc>https://stationcell.ca/reparation-ecran-samsung-verdun</loc></url>
+  <url><loc>https://stationcell.ca/en/reparation-ecran-samsung-verdun</loc></url>
+  <url><loc>https://stationcell.ca/reparation-ecran-pixel-verdun</loc></url>
+  <url><loc>https://stationcell.ca/en/reparation-ecran-pixel-verdun</loc></url>
+  <url><loc>https://stationcell.ca/reparation-ipad-verdun</loc></url>
+  <url><loc>https://stationcell.ca/en/reparation-ipad-verdun</loc></url>
 </urlset>
