@@ -1,14 +1,14 @@
-/* StationCell — site vitrine. Image de marque de l'enseigne réelle : noir, blanc, orange. */
+/* StationCell — site vitrine. Image de marque de l'enseigne réelle : noir, blanc, vert lime (nouveau logo). */
 :root {
   --ink: #111827;
   --muted: #4b5563;
   --line: #e5e7eb;
   --bg: #ffffff;
   --bg-soft: #f3f4f6;
-  --accent: #c2410c;
-  --accent-dark: #9a3412;
-  --orange: #f97316;
-  --orange-dark: #ea580c;
+  --accent: #4d7c0f;
+  --accent-dark: #3f6212;
+  --orange: #84cc16;
+  --orange-dark: #65a30d;
   --star: #f59e0b;
   --radius: 12px;
   --max: 1080px;
@@ -29,7 +29,7 @@ body {
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 16px; }
 
-h1, h2, h3 { line-height: 1.2; margin: 0 0 12px; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 12px; font-style: italic; font-weight: 800; }
 h1 { font-size: clamp(2rem, 8vw, 3.25rem); letter-spacing: -0.02em; }
 h2 { font-size: clamp(1.5rem, 5vw, 2rem); letter-spacing: -0.01em; }
 h3 { font-size: 1.15rem; }
@@ -51,7 +51,7 @@ a { color: var(--accent); }
   line-height: 1.2;
   text-align: center;
 }
-.btn-primary { background: var(--orange); color: #000; }
+.btn-primary { background: var(--orange); color: #000; font-style: italic; font-weight: 800; }
 .btn-primary:hover { background: var(--orange-dark); color: #fff; }
 .btn-outline { border-color: var(--ink); color: var(--ink); background: #fff; }
 .btn-outline:hover { background: var(--bg-soft); }
@@ -201,14 +201,14 @@ section { padding: 48px 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .chip {
   border: 1px solid var(--accent);
-  background: #fff7ed;
+  background: #f7fee7;
   color: var(--accent-dark);
   border-radius: 999px;
   padding: 6px 12px;
   font-size: 0.9rem;
   cursor: pointer;
 }
-.chip:hover { background: #ffedd5; }
+.chip:hover { background: #ecfccb; }
 
 .price-result {
   margin-top: 20px;
@@ -290,7 +290,7 @@ section { padding: 48px 0; }
   text-align: left;
 }
 .repair-list li:last-child .repair-row { border-bottom: none; }
-.repair-row:hover { background: #fff7ed; }
+.repair-row:hover { background: #f7fee7; }
 .repair-price { font-weight: 800; white-space: nowrap; }
 
 /* Prendre rendez-vous */
@@ -328,8 +328,8 @@ section { padding: 48px 0; }
 .booking-note { color: var(--muted); font-size: 0.95rem; margin: 0; }
 .booking-error { color: #b91c1c; font-weight: 700; margin: 0; }
 .booking-sent {
-  background: #fff7ed;
-  border: 1px solid #fdba74;
+  background: #f7fee7;
+  border: 1px solid #bef264;
   border-radius: 8px;
   padding: 12px 16px;
   margin: 0;
@@ -598,7 +598,7 @@ section { padding: 48px 0; }
   box-shadow: 0 12px 32px rgba(0,0,0,.35);
 }
 .services-links a { color: #fff; text-decoration: none; padding: 9px 10px; border-radius: 8px; }
-.services-links a:hover { background: rgba(249,115,22,.16); color: var(--orange); }
+.services-links a:hover { background: rgba(132,204,22,.16); color: var(--orange); }
 .menu-toggle {
   display: none; padding: 9px 14px; border: 2px solid var(--orange); border-radius: 999px;
   background: transparent; color: #fff; font: inherit; font-weight: 800; cursor: pointer;
@@ -628,7 +628,7 @@ section { padding: 48px 0; }
 .price-table thead th { background: #000; color: #fff; }
 .price-table tbody th { font-weight: 700; }
 .price-table tbody tr:last-child th, .price-table tbody tr:last-child td { border-bottom: none; }
-.price-table tbody tr:hover { background: #fff7ed; }
+.price-table tbody tr:hover { background: #f7fee7; }
 .table-price { font-weight: 800; color: var(--accent-dark); text-decoration: none; white-space: nowrap; }
 .table-price:hover { text-decoration: underline; }
 .table-na { color: var(--muted); }
