@@ -719,3 +719,23 @@ section{padding:84px 0}
 .site-footer{padding:64px 0}
 @media(max-width:640px){section{padding:56px 0}.hero,.page-hero{padding:72px 0 56px}.logo{height:32px}.cta-row .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+
+/* === Correction boutons mobile 2026-12-30 (capture Mehdi) === */
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}
+.cta-row{align-items:stretch}
+.cta-row .btn{flex:1 1 0;min-height:64px;font-size:1.15rem;line-height:1.15;padding:12px 18px}
+.cta-row .btn-lg{font-size:1.2rem}
+@media(max-width:640px){
+ .cta-row{gap:10px}
+ .cta-row .btn{min-height:60px;font-size:1.05rem;padding:10px 12px;white-space:normal}
+ .header-in{flex-wrap:nowrap}
+ .logo{height:30px}
+ .lang-switch{flex:none;padding:6px 12px;font-size:.95rem;color:#fff;border-color:rgba(255,255,255,.45);margin-left:auto}
+ .menu-toggle{margin-left:0;padding:8px 16px}
+ .holiday-banner{padding:34px 16px 12px}
+}
+@media(max-width:900px){
+ .header-in{flex-wrap:wrap;row-gap:0}
+ .brand{order:1}.header-actions{order:2;margin-left:auto}.menu-toggle{order:3;margin-left:10px}.main-nav{order:4}
+ .header-actions .phone,.header-actions .btn{display:none}
+}
