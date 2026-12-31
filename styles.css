@@ -739,3 +739,11 @@ section{padding:84px 0}
  .brand{order:1}.header-actions{order:2;margin-left:auto}.menu-toggle{order:3;margin-left:10px}.main-nav{order:4}
  .header-actions .phone,.header-actions .btn{display:none}
 }
+
+/* === En-tête noir 2026-12-30 : enlever le gris (capture Mehdi) === */
+/* Le rgba(0,0,0,.72) sur fond blanc donnait du gris : noir quasi opaque, intégré au hero */
+.site-header{background:rgba(0,0,0,.96);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-bottom:none;color:#fff}
+.site-header .logo{filter:none}
+.site-header .lang-switch{color:#fff;border-color:rgba(255,255,255,.45)}
+.site-header .menu-toggle{color:#fff;background:transparent}
+.site-header .main-nav>a,.site-header .services-menu summary{color:#fff}
